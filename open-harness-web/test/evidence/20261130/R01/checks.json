@@ -1,0 +1,83 @@
+{
+  "recordedAt": "2026-11-30T10:58:43.115Z",
+  "timezone": "Asia/Singapore",
+  "round": "R01",
+  "environment": {
+    "os": "Windows",
+    "node": "24.17.0",
+    "npm": "12.0.2",
+    "browser": "Chrome via Playwright channel=chrome",
+    "desktop": {
+      "width": 1440,
+      "height": 960
+    },
+    "mobileViewport": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "commands": [
+    {
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "result": "Gateway, Vue SFC, contracts and test types passed"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "result": "dist/node and dist/web; 194 browser modules transformed"
+    },
+    {
+      "command": "npm run test:api",
+      "exitCode": 0,
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "command": "$env:OHW_BROWSER_CHANNEL='chrome'; npm run test:e2e",
+      "exitCode": 0,
+      "passed": 7,
+      "failed": 0,
+      "report": "browser-report.json"
+    },
+    {
+      "command": "npm audit --json --fetch-retries=0 --fetch-timeout=15000",
+      "exitCode": 0,
+      "vulnerabilities": 0,
+      "report": "dependency-audit.json"
+    }
+  ],
+  "priorAttempts": [
+    {
+      "result": "npm registry DNS blocked in sandbox; repeated successfully with network permission"
+    },
+    {
+      "result": "initial dependency audit: 2 moderate + 1 high; @fastify/static 8 replaced with 11.0.0; final zero"
+    },
+    {
+      "result": "initial typecheck: Fastify handler error was unknown; fixed explicit narrowing, later typechecks passed"
+    },
+    {
+      "result": "sandbox loopback socket forbidden; sandbox browser attempt stopped, first outside retry encountered occupied port; restarted after cleanup"
+    },
+    {
+      "result": "first real browser run: 6 passed, 1 failed due to unnamed mobile drawer; named drawers/close controls, unique resource IDs; final 7 passed",
+      "report": "attempt-01-browser-report.json",
+      "error": "attempt-01-mobile-drawer-error.md",
+      "trace": "attempt-01-mobile-drawer-trace.zip"
+    },
+    {
+      "result": "reporter relative path initially nested test/test; corrected to absolute test/evidence path and archived original report"
+    }
+  ],
+  "notRun": [
+    "real Web authentication and durable sessions (R02)",
+    "real Codex/Schema and Linux sandbox/multi-user tests (R05+)",
+    "phone hardware/performance tests",
+    "full 42-item acceptance"
+  ],
+  "officialCodexCalls": [],
+  "baselineStatus": "PENDING_VERIFICATION",
+  "nativeVersion": null,
+  "schemaSha256": null
+}

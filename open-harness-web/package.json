@@ -1,0 +1,42 @@
+{
+  "name": "open-harness-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0 <25",
+    "npm": ">=11"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "typecheck": "tsc -p tsconfig.gateway.json --noEmit && vue-tsc -p apps/web/tsconfig.json --noEmit && tsc -p test/tsconfig.json --noEmit",
+    "build:gateway": "tsc -p tsconfig.gateway.json",
+    "build:web": "vite build --config apps/web/vite.config.ts",
+    "build": "npm run typecheck && npm run build:gateway && npm run build:web",
+    "start": "node scripts/start.mjs",
+    "test:api": "tsx --test test/contract/*.test.ts",
+    "test:e2e": "playwright test --config test/playwright.config.ts",
+    "test": "npm run test:api && npm run test:e2e"
+  },
+  "dependencies": {
+    "@fastify/static": "11.0.0",
+    "@primeuix/themes": "2.0.3",
+    "fastify": "5.12.8",
+    "pinia": "3.0.4",
+    "primeicons": "7.0.0",
+    "primevue": "4.5.5",
+    "vue": "3.5.46",
+    "vue-router": "4.6.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "24.19.4",
+    "@vitejs/plugin-vue": "6.0.11",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vite": "8.4.0",
+    "vue-tsc": "3.3.14"
+  }
+}

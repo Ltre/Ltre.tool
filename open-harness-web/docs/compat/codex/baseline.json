@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "status": "PENDING_VERIFICATION",
+  "capturedAt": null,
+  "codex": {
+    "distribution": null,
+    "packageOrReleaseTag": null,
+    "cliVersionOutput": null,
+    "resolvedExecutablePath": null,
+    "executableSha256": null,
+    "gitTagOrCommit": null
+  },
+  "appServer": {
+    "source": "same-codex-executable",
+    "reportedVersion": null,
+    "protocolSchemaSha256": null,
+    "schemaDirectory": null,
+    "initializeCapabilityHash": null,
+    "experimentalApi": false
+  },
+  "execution": {
+    "linuxDistroKernel": null,
+    "nodeVersion": null,
+    "bwrapVersion": null,
+    "seccompCapabilities": null,
+    "permissionProfileSha256": null,
+    "systemdUnitProfileSha256": null
+  },
+  "tests": {
+    "protocolContract": "NOT_RUN",
+    "streamAndApproval": "NOT_RUN",
+    "crossSessionAndCredentialDenial": "NOT_RUN",
+    "safeEditNoExecute": "NOT_RUN",
+    "controlledExecCompatibility": "NOT_RUN"
+  }
+}

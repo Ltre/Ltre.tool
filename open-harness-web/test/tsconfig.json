@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": { "module": "NodeNext", "moduleResolution": "NodeNext", "types": ["node"], "noEmit": true },
+  "include": ["./**/*.ts", "../apps/gateway/src/**/*.ts", "../packages/contracts/src/**/*.ts"]
+}

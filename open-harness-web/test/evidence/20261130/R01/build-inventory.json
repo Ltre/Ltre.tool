@@ -1,0 +1,140 @@
+{
+  "root": "dist/",
+  "artifacts": [
+    {
+      "path": "dist/node/apps/gateway/src/app.js",
+      "bytes": 4847,
+      "sha256": "89176c671b4c1e5013017ad65e93adc3be76e37ecea7b76c06f577de56fbac04"
+    },
+    {
+      "path": "dist/node/apps/gateway/src/app.js.map",
+      "bytes": 4647,
+      "sha256": "ae50a479760789d48d78d615e7610034770ba0d44f850d8dd97d3c508f8df3de"
+    },
+    {
+      "path": "dist/node/apps/gateway/src/index.js",
+      "bytes": 1001,
+      "sha256": "1c7150a40a048080b15538195120dbd6eb6904fb99bdc3500a7689aab0932cc9"
+    },
+    {
+      "path": "dist/node/apps/gateway/src/index.js.map",
+      "bytes": 1271,
+      "sha256": "54f629700a6ee11fecb2c2d32a2aeba9078019526f22ce51a4044f24025e95ff"
+    },
+    {
+      "path": "dist/node/packages/contracts/src/index.js",
+      "bytes": 44,
+      "sha256": "827c148a2159c5d098f9fe33185b555382ad63931193dda5f41f6af38a6a4445"
+    },
+    {
+      "path": "dist/node/packages/contracts/src/index.js.map",
+      "bytes": 133,
+      "sha256": "02be56db1f21453d78ace44a6d35aadbcb2c40c8169d0b0ed95268f5ecb32af2"
+    },
+    {
+      "path": "dist/web/assets/AdminView-CF2B11br.js",
+      "bytes": 2334,
+      "sha256": "ec8b263f55736e66dd8a977a729ae888abd059fd02406fd01da643466962c65b"
+    },
+    {
+      "path": "dist/web/assets/AdminView-CF2B11br.js.map",
+      "bytes": 4278,
+      "sha256": "c6ed45527a0f2a77e9771ee4057cd1c47c55069fbe33357d55b326cce4b6aa64"
+    },
+    {
+      "path": "dist/web/assets/ConnectionStatus-BBIzqX_l.js",
+      "bytes": 70204,
+      "sha256": "e555a6e5d9a5799e6cfbcb58b4377b9c77ebc20628280c7f6452e1cb7a01bbd1"
+    },
+    {
+      "path": "dist/web/assets/ConnectionStatus-BBIzqX_l.js.map",
+      "bytes": 187707,
+      "sha256": "e1874924435d7e7aeb478bec9ccbcfbcdd8c6c87c995345311bc9fd96ca6d41e"
+    },
+    {
+      "path": "dist/web/assets/index-DzWRS1--.js",
+      "bytes": 256816,
+      "sha256": "598e0f07a9b2416847932937f264bac163887409bd41e0f427ff8a79706c6869"
+    },
+    {
+      "path": "dist/web/assets/index-DzWRS1--.js.map",
+      "bytes": 1205439,
+      "sha256": "953b11431097d8dd28996919d4af33b1cd97852ad6aa528c195b0ae494607679"
+    },
+    {
+      "path": "dist/web/assets/index-nEwm0OnA.css",
+      "bytes": 31364,
+      "sha256": "2c608077ec261b83cc22ac8febacb1d8f851f2a615b82e6c4dc37487f9ef3314"
+    },
+    {
+      "path": "dist/web/assets/inputtext-BMgphBdJ.js",
+      "bytes": 4503,
+      "sha256": "bd4fefeb45b8df2d4760a9e66b5dba27167c450b76d04eb45f49ec1de5278b68"
+    },
+    {
+      "path": "dist/web/assets/inputtext-BMgphBdJ.js.map",
+      "bytes": 8975,
+      "sha256": "f53046015dfda58d669c7fc93c5852101450c53254a2c194ffde4dedfad27763"
+    },
+    {
+      "path": "dist/web/assets/LoginView-5C0EWwIk.js",
+      "bytes": 2618,
+      "sha256": "d7ba0e38ed1bbaa2ed1a0ebabec42dbbf49955c8f7bfc20be104a3bf266e90db"
+    },
+    {
+      "path": "dist/web/assets/LoginView-5C0EWwIk.js.map",
+      "bytes": 4808,
+      "sha256": "91e2a0c0038e1d944fd3a75469f00cb8d894763ed59f28e9b6e5ae4d2a3fabb3"
+    },
+    {
+      "path": "dist/web/assets/NotFoundView-PL4ZkqZ1.js",
+      "bytes": 524,
+      "sha256": "d3ea5ebf875bfab4c089e18793a3205696026e989a7be5abd092325c57c9d7a2"
+    },
+    {
+      "path": "dist/web/assets/NotFoundView-PL4ZkqZ1.js.map",
+      "bytes": 1009,
+      "sha256": "4d9b1274abc70684eeea15de626bda7de5e383bb431f45bfabf070f5daebd565"
+    },
+    {
+      "path": "dist/web/assets/primeicons-C6QP2o4f.woff2",
+      "bytes": 35148,
+      "sha256": "9eea6e0bcb974ec568fdcb1eec182d3b5383a3a23899a690140b2c0167886882"
+    },
+    {
+      "path": "dist/web/assets/primeicons-DMOk5skT.eot",
+      "bytes": 85156,
+      "sha256": "987f23eadfa70c603276a71c3c975c8d0534d9c719d8a6e3d965005e7b93747b"
+    },
+    {
+      "path": "dist/web/assets/primeicons-Dr5RGzOO.svg",
+      "bytes": 342525,
+      "sha256": "36c54cecfca947a6913c96df884300ce14108c4d8cb1cb241969321342f890c9"
+    },
+    {
+      "path": "dist/web/assets/primeicons-MpK4pl85.ttf",
+      "bytes": 84980,
+      "sha256": "dc895fee9f3ce1b0eaf16b4b9fab20077fc2981e6c0b332e4c97c176832fc05b"
+    },
+    {
+      "path": "dist/web/assets/primeicons-WjwUDZjB.woff",
+      "bytes": 85056,
+      "sha256": "f5d1d2195e05b8085953aa7d50b2e77070cd1120e0100a8600771aa5ba11a01e"
+    },
+    {
+      "path": "dist/web/assets/WorkbenchView-5gxzz0J4.js",
+      "bytes": 34235,
+      "sha256": "c1c6d66a108961efd710e8ac86016df444594c3f4289d10cf85535c451c55e71"
+    },
+    {
+      "path": "dist/web/assets/WorkbenchView-5gxzz0J4.js.map",
+      "bytes": 80758,
+      "sha256": "57c3ba4ecd360d9fc05c1d6a37be921e136f32f2ac30202a0a9d014c657f71f6"
+    },
+    {
+      "path": "dist/web/index.html",
+      "bytes": 464,
+      "sha256": "124c7facdc9ddafaf757b667cf0d2263155bfc6d1e5769d80f0dc98965fdfd94"
+    }
+  ]
+}
