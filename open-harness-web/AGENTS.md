@@ -10,7 +10,7 @@
 
 1. 先读 [Readme.md](Readme.md) 了解项目，再完整阅读本文件，**核对用户本次授权范围及开发分支**（具体见第 2、4 节）；已经读过的内容无需往返重复阅读。
 2. 查看[进度总表](doc/dev-progress/status.md)、[实际验收状态](doc/dev-progress/acceptance.md)、相应轮次的 `doc/dev-progress/Rxx.md`（若已建立），**从当前轮次标记和日志续接；进度变化只在 `doc/dev-progress/` 中更新**。
-3. 对照[50 轮总计划](prompt/routemap/OpenHarnessWeb-多轮开发总计划-v1.0.md)、[R01～R30 任务卡](prompt/routemap/OpenHarnessWeb-逐轮任务卡-v1.0.md)、[R31～R50 任务卡](prompt/routemap/OpenHarnessWeb-逐轮任务卡-下篇-v1.0.md) 中本轮部分及[需求验收矩阵](prompt/routemap/OpenHarnessWeb-需求覆盖与验收矩阵-v1.0.md)。
+3. 对照[50 轮总计划](prompt/routemap/OpenHarnessWeb-多轮开发总计划-v1.0.md)、[R01～R30 任务卡](prompt/routemap/OpenHarnessWeb-逐轮任务卡-v1.0.md)、[R31～R50 任务卡](prompt/routemap/OpenHarnessWeb-逐轮任务卡-下篇-v1.0.md) 中本轮部分及[需求验收矩阵](prompt/routemap/OpenHarnessWeb-需求覆盖与验收矩阵-v1.0.md)，并检查[计划与需求变更记录](prompt/routemap/change-requests/) 中与本轮相关、已经用户确认的变更；草案不视为已生效需求。
 4. **实现相关能力前**阅读[完整需求与技术规范](prompt/idea/master/OpenHarnessWeb-完整需求与技术规范-v1.0.md) 的相关条款及实际 Codex 兼容档案；有需求争议时查 `prompt/idea/master/source/` 的最新有效用户决定，历史裁决与精确引用见[聊天溯源](prompt/routemap/OpenHarnessWeb-聊天溯源与引用说明-v1.0.md)。
 5. 涉及 CodexAdapter、协议、认证、权限、上传、审批或技能时，继续读 `docs/compat/codex/README.md` → `baseline.json` → `security-invariants.md` / `rpc-allowlist.md` → 对应版本 Schema、Fixtures 和 Diff。此兼容档案沿用主规范的专用路径；未建立或尚未实测必须如实记录，不能编造基线。
 
@@ -31,6 +31,8 @@
 | 内容 | 项目相对路径（唯一保存位置） | 约定 |
 | --- | --- | --- |
 | 开发计划与任务卡 | `prompt/routemap/` | 每项进度必须能反查计划轮次与验收 ID |
+| 提示词引用资源 | `prompt/resource/{YYYYMMDD}/{具体资源文件名或带子路径的文件名}` | 主要供 `prompt/` 范围内的提示词引用；保留日期和子路径，引用前核对实际文件 |
+| 计划与需求变更记录 | `prompt/routemap/change-requests/{YYYYMMDD}-{变更摘要名}.md` | 每次计划修改或需求变更独立留档，记录决定与影响；不替代开发进度台账 |
 | 进度与验收标记 | `doc/dev-progress/status.md`、`doc/dev-progress/acceptance.md`、`doc/dev-progress/Rxx.md` | `doc/dev-progress/` 是唯一进度更新目录；轮次文件在实际开始后建立，不在 AGENTS、Readme 或计划源文件中维护当前完成状态 |
 | 详细开发日志 | `doc/dev-log/dev-{YYYYMMDD}.md` | 每日一个 Markdown 文件，按事件追加；不建立 `dev-{YYYYMMDD}/dev-log.md` 的嵌套日志结构，专题开发/测试报告按条目写入该文件 |
 | 日常 AI 问答 | `prompt/QA-log/QA-{YYYYMMDD}.clog` | UTF-8 可读文本，按发生顺序追加；不是产品聊天数据库 |
@@ -45,6 +47,23 @@
 日期与时间统一采用 **Asia/Singapore（UTC+08:00）**：文件名中的日期用 `YYYYMMDD`，事件时间用含时区的 ISO 8601 或 `YYYY-MM-DD HH:mm:ss +08:00`。跨日工作按实际事件日期分别追加、互相链接，不把新一天的记录继续伪记为前一天。没有运行测试/构建时不生成假结果或空产物。
 
 详细记录格式、真实时间来源、可见分析摘要及逐文件 **`+新增/-删除`** 统计按本文件第 6、7 节执行。**测试和构建目录只在确有工作时建立，不为文档任务生成空目录或空产品产物。**
+
+### 3.1 提示词资源与引用
+
+- 资源实际位置统一为 `open-harness-web/prompt/resource/{YYYYMMDD}/{具体资源文件名或带子路径的文件名}`；日期采用本文件约定的 Asia/Singapore，允许日期目录内继续分层。
+- `open-harness-web/prompt/` 中的提示词引用资源时，保留完整日期、文件名及子路径。纯文本可用相对 `Ltre.tool` 根的上述路径；Markdown 链接按当前提示词文件所在目录计算相对路径，不能把它误当成相对 `prompt/` 或当前终端目录。
+- 使用引用前核对实际文件并读取相关内容；缺失时明确指出，不虚构资源已存在。没有实际资源时不创建空日期目录，也不将旧的需求来源文件自动搬入资源目录。
+- 已被提示词引用的资源不擅自移动、改名或覆盖；确需更新时保留可追溯版本并同步受影响引用。资源变动若引起需求或计划变化，按下一节留档。
+
+### 3.2 开发计划与需求变更
+
+开发计划可以调整。`change-requests` 为计划变更和需求变更的统一英文目录，每次变更建立一份 Markdown 记录：`open-harness-web/prompt/routemap/change-requests/{YYYYMMDD}-{变更摘要名}.md`。摘要应简短且符合文件名要求；同日同名用 `-02` 等后缀区分，不能覆盖历史记录。
+
+适用范围包括需求新增、调整、删除、否决，以及开发范围、任务拆分、顺序、依赖、轮次、预算或验收定义的修改。记录至少包含：提出/记录/生效时间及来源、变更类型和确认状态、原因、变更前后对比、涉及文件/章节/资源、受影响轮次和验收 ID、已完成工作及后续验证的影响、处理决定和相关日志/问答链接。拿不到原始时间时仍按本文件规则注明，不补造。
+
+执行变更时：先核对现行计划、需求、进度和相关历史，建立记录，再落实已获授权的修改并补齐实际改动清单；仅讨论的提议标为草案，不擅自改变有效需求。用户明确提出的具体修改按其授权执行，不重复请示；另需用户决定的范围或安全路线不能自行扩大。记录被撤回或替代时保留历史并链接后继记录。
+
+变更记录保存决定与影响，实际执行/验收完成状态仍只更新 `doc/dev-progress/`，并引用本条记录；详细过程和问答分别进入当日日志与 QA。本文件提到的 50 轮等数字是现有计划基线，用户确认调整后以有效计划及变更记录为准，不隐含增轮，也不为更新进度例行修改本文件或 Readme。
 
 ## 4. 分支选择与询问规则
 
@@ -73,7 +92,7 @@ git diff --cached --name-status
 
 ## 5. 进度标记：核对 50 轮计划完成度
 
-**开发轮次及验收完成度的当前标记只在 `open-harness-web/doc/dev-progress/` 内更新。** `prompt/routemap/` 是计划和验收定义来源，不作为运行中的进度台账；不因完成一轮而修改其中的状态、勾选或百分比。较早任务卡要求“更新计划矩阵/关联验收项”时，应在本目录的 `acceptance.md` 中按原验收 ID 更新实际结果及证据映射，不回写计划定义。
+**开发轮次及验收完成度的当前标记只在 `open-harness-web/doc/dev-progress/` 内更新。** `prompt/routemap/` 是计划和验收定义来源，不作为运行中的进度台账；不因完成一轮而修改其中的状态、勾选或百分比。较早任务卡要求“更新计划矩阵/关联验收项”时，应在本目录的 `acceptance.md` 中按原验收 ID 更新实际结果及证据映射，不因普通进度更新回写计划定义。真正获授权的计划或需求变更按第 3.2 节留档、修改有效定义，再同步受影响进度与复验项。
 
 AGENTS 保存稳定协作规则，Readme 描述项目具体信息并以一个小节引导到本文件；两者不填写当前轮次、完成百分比或本轮流水记录，不在常规收尾时修改。确有重大变化先说明拟改内容并取得用户确认；用户明确点名授权的具体修改按该次授权执行。日志和 QA 可保留当时进度快照及证据，但不能替代本目录的权威当前状态。Codex 兼容基线等专用元数据仍按原规范维护。
 
