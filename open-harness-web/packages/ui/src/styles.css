@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../../../apps/**/*.{vue,ts}";
 @source "./**/*.{vue,ts}";
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -221,3 +222,20 @@ h1,h2,h3,p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.new-session:not(:disabled) { opacity: 1; }
+.account-logout { width: 100%; background: transparent; color: var(--text); border-right: 0; border-left: 0; border-bottom: 0; text-align: left; }
+.session-list { margin: 16px -6px 0; overflow: auto; flex: 1; min-height: 80px; }
+.session-item { display: flex; gap: 10px; align-items: center; margin: 4px 0; padding: 12px 10px; font-size: 12px; border-radius: 8px; }
+.session-item:hover, .session-item.selected { background: var(--surface-hover); }
+.session-item > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.session-item small { display: block; color: var(--quiet); font-size: 10px; margin-top: 5px; }
+.session-item > .pi { color: var(--muted); font-size: 13px; }
+.form-message { margin-top: 16px; line-height: 1.8; font-size: 12px; }
+.success-text { color: var(--accent); }
+.workspace-error { padding: 10px 24px; }
+.admin-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-right: 48px; }
+.admin-user { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; }
+.admin-topbar .p-button { font-size: 11px; }
+.setup-card form > .p-button { margin-top: 18px; }
+@media (max-width: 759px) { .admin-topbar { display: block; } .admin-user { margin-top: 16px; } }

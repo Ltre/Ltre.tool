@@ -5,3 +5,6 @@ dist/
 !.env.example
 *.tsbuildinfo
 test/evidence/**/artifacts/
+
+.local/
+test/.runtime/

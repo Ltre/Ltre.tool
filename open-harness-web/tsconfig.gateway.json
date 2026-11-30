@@ -12,6 +12,7 @@
   },
   "include": [
     "apps/gateway/src/**/*.ts",
-    "packages/contracts/src/**/*.ts"
+    "packages/contracts/src/**/*.ts",
+    "scripts/provision.ts"
   ]
 }

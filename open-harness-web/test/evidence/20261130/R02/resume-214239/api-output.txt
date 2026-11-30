@@ -1,0 +1,21 @@
+npm notice run open-harness-web@0.2.0 test:api
+npm notice run tsx --test test/contract/*.test.ts
+✔ R02 public health and setup state are real and never create default identities (630.8508ms)
+✔ passwords have independent salts, strong verification and never echo in login responses (2241.1406ms)
+✔ authenticated create/list/open persists two native-pending sessions and rejects owner/UID injection (965.4034ms)
+✔ other members and renamed/copied cookies cannot read sessions or gain admin identity (1475.0541ms)
+✔ Host, exact Origin and CSRF gates reject cross-site mutation, missing/forged tokens and arbitrary RPC (867.5858ms)
+✔ logout, rotation, expiry and disabled accounts invalidate server-side sessions (1671.7832ms)
+✔ admin initialization is one-time, settings persist with revision/lock protection and production cookies are host-only (1443.8325ms)
+✔ persistent login limits survive reopening; wrong passwords never create cookies (2276.5119ms)
+✔ SQLite WAL data and auth survive full store/app restart; future schema is never silently downgraded (1034.8385ms)
+✔ both built sites have working deep links and never expose the other program, missing assets, sources or DB (745.6785ms)
+✔ malformed/oversized requests and schema errors are sanitized and baseline remains unverified (1009.6245ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15053.4614

@@ -1,0 +1,48 @@
+{
+  "recordedAt": "2026-11-30T20:03:32+08:00",
+  "state": "PAUSED_BY_USER",
+  "round": "R02",
+  "implementation": "PARTIAL",
+  "currentFullAcceptance": "NOT_RUN",
+  "manualAcceptance": "PENDING",
+  "startHead": "ad4fcdd9600f76ebf4ffd73cd27b1379e4d353ef",
+  "observedHead": "c8cb4c2e26468b006447cdc46693f4449f5a8951",
+  "api": {
+    "passed": 11,
+    "failed": 0
+  },
+  "browser": {
+    "previousFull": {
+      "passed": 3,
+      "failed": 6
+    },
+    "currentFocused": {
+      "passed": 1,
+      "failed": 0
+    },
+    "currentFull": "NOT_RUN"
+  },
+  "build": "Passed before final cache configuration; final build after cache configuration NOT_RUN",
+  "cli": {
+    "setup": "PASS in isolated external TTY",
+    "addMember": "PASS in isolated external TTY",
+    "firstSandboxAttempt": "TTY EPERM, preserved"
+  },
+  "native": {
+    "baseline": "PENDING_VERIFICATION",
+    "codexVersion": null,
+    "schemaHash": null,
+    "calls": []
+  },
+  "ticket": "TKT-202611-0001",
+  "next": [
+    "Review latest instructions, HEAD and actual workspace changes",
+    "Run full build",
+    "Run all nine browser tests",
+    "Recheck API if affected by code/environment changes",
+    "Record manual/external feedback separately"
+  ],
+  "testsStopped": true,
+  "gitWritesByThisTask": 0,
+  "productAccountsAutomaticallyCreated": false
+}

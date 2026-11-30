@@ -1,0 +1,49 @@
+npm notice run open-harness-web@0.2.0 test:e2e
+npm notice run playwright test --config test/playwright.config.ts
+[WebServer] (node:25848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:14772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:31740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:27612) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:26920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:30268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 9 tests using 1 worker
+
+(node:28008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 test\e2e\workbench.spec.ts:47:1 › real login rejects wrong password, allows retry, and no longer offers unauthenticated preview (2.6s)
+  ok 2 test\e2e\workbench.spec.ts:62:1 › desktop creates two persistent sessions, opens them and keeps selection after refresh and fresh login (3.0s)
+  ok 3 test\e2e\workbench.spec.ts:88:1 › theme and original empty views remain usable without pretending native/log/file services are connected (2.7s)
+  ok 4 test\e2e\workbench.spec.ts:98:1 › phone session navigation and file/task drawers work with real saved sessions and no overflow (5.8s)
+  ok 5 test\e2e\workbench.spec.ts:114:1 › admin is a separate application with its own login; member credentials cannot enter it (5.0s)
+  ok 6 test\e2e\workbench.spec.ts:132:1 › logout invalidates the old cookie and another user cannot open a saved session (2.8s)
+  ok 7 test\e2e\workbench.spec.ts:147:1 › health failure and retry show current availability instead of stale online status (639ms)
+  ok 8 test\e2e\workbench.spec.ts:155:1 › built member/admin programs both support login, saved data and deep-link refresh (3.5s)
+[WebServer] The request id "E:\Workspaces\github\Ltre\Ltre.tool\open-harness-web\test\.runtime\R02\dev-canary.txt" is outside of Vite serving allow list.
+[WebServer] 
+[WebServer] - E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/apps/web
+[WebServer] - E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/packages
+[WebServer] - E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/node_modules
+[WebServer] 
+[WebServer] Refer to docs https://vite.dev/config/server-options.html#server-fs-allow for configurations and more details.
+[WebServer] 
+[WebServer] The request id "E:\Workspaces\github\Ltre\Ltre.tool\open-harness-web\apps\admin\src\SetupView.vue" is outside of Vite serving allow list.
+[WebServer] The request id "E:\Workspaces\github\Ltre\Ltre.tool\open-harness-web\scripts\provision.ts" is outside of Vite serving allow list.
+[WebServer] The request id "E:\Workspaces\github\Ltre\Ltre.tool\open-harness-web\test\.runtime\R02\dev-canary.txt" is outside of Vite serving allow list.
+[WebServer] 
+[WebServer] - E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/apps/admin
+[WebServer] - E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/packages
+[WebServer] - E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/node_modules
+[WebServer] 
+[WebServer] Refer to docs https://vite.dev/config/server-options.html#server-fs-allow for configurations and more details.
+[WebServer] 
+[WebServer] The request id "E:\Workspaces\github\Ltre\Ltre.tool\open-harness-web\apps\web\src\views\WorkbenchView.vue" is outside of Vite serving allow list.
+  ok 9 test\e2e\workbench.spec.ts:165:1 › development servers deny private data and the other application source tree (351ms)
+
+  9 passed (34.2s)

@@ -1,0 +1,385 @@
+{
+  "recordedAt": "2026-11-30T21:46:10+08:00",
+  "startHead": "c8cb4c2e26468b006447cdc46693f4449f5a8951",
+  "sourceUnchangedDuringResume": true,
+  "sources": [
+    {
+      "path": "apps/admin/index.html",
+      "sha256": "a4695b1d4e2a3a2965971db3bc6fcee37a8921d349438e73c64446790b67b406"
+    },
+    {
+      "path": "apps/admin/src/App.vue",
+      "sha256": "190bb72ade6dcdbdd4da798360467a3f6f1d514ea8e6ba4e17bdb47d373b8ccb"
+    },
+    {
+      "path": "apps/admin/src/LoginView.vue",
+      "sha256": "542233b9f5c090bf208ed6d1417fd617a6bc2146180b592eb18b1ded028900cf"
+    },
+    {
+      "path": "apps/admin/src/main.ts",
+      "sha256": "b6a69ed4f5b748b2db33bb78e498c338f74cd72708d1c8241c196b775cc6bf7d"
+    },
+    {
+      "path": "apps/admin/src/NotFoundView.vue",
+      "sha256": "86d1d2074c3be5d8c5333b65388e893912a6371a5fb87d3baf9e370c0d2b3415"
+    },
+    {
+      "path": "apps/admin/src/SetupView.vue",
+      "sha256": "20a141daa382d90e99a727bb83993c1b2ec0918572ca0b29a8000bd8c6cdcc70"
+    },
+    {
+      "path": "apps/admin/tsconfig.json",
+      "sha256": "b883798bc7b785b599ba3b182e903e98cff56b7f5f56ccde358f012d710bacae"
+    },
+    {
+      "path": "apps/admin/vite.config.ts",
+      "sha256": "1a19113d0fab79b4fa7437e9191bebea837500c8b7df0b7996c8a204a35b21d5"
+    },
+    {
+      "path": "apps/gateway/src/app.ts",
+      "sha256": "28cd3ef090e6b61bcd507097662ff9498b989c08c94181d654e494edfe0b70ba"
+    },
+    {
+      "path": "apps/gateway/src/index.ts",
+      "sha256": "cfed9f14675e79d11c3522748b79ef3c7be3e9d7fc655af28c052f960c03537f"
+    },
+    {
+      "path": "apps/gateway/src/security.ts",
+      "sha256": "8ebc0da5126ace0e7f6acef2ee465a03be7044850dffcd22df8f7ee1e3d5b324"
+    },
+    {
+      "path": "apps/gateway/src/store.ts",
+      "sha256": "249d89ffcb4bfc606acaca270974c22295a04b8d1e68225e847e427f7094bd80"
+    },
+    {
+      "path": "apps/web/index.html",
+      "sha256": "15469577bfac0e740ae1287375f11ed75ee4ffc039c22749a69f885803464be1"
+    },
+    {
+      "path": "apps/web/src/api.ts",
+      "sha256": "84897a18b85c052186d1ec82c3674dec38b976683e0de55e2b28d4c314dd9e2b"
+    },
+    {
+      "path": "apps/web/src/App.vue",
+      "sha256": "d322777a576066f99dc44a8c1bb7cdb27a1b383b190ff0c1bfdfbef15707445a"
+    },
+    {
+      "path": "apps/web/src/components/ConnectionStatus.vue",
+      "sha256": "b73355ff1ddd0aba85dce5f56606068d303f6d5998255869f04c56f8810b4e68"
+    },
+    {
+      "path": "apps/web/src/components/ResourcePanel.vue",
+      "sha256": "af193a60bc83145f54644385127c2704e08f104f95f4c11dde94db692e0fce55"
+    },
+    {
+      "path": "apps/web/src/components/SessionSidebar.vue",
+      "sha256": "a9583f54919db00ff261da699e57f75590d93fbb02fe9c1da20dc5a325678de9"
+    },
+    {
+      "path": "apps/web/src/main.ts",
+      "sha256": "9b2da42fba4317e471fc0c99b57d4ac38b584f7b721d1f766ff11abd20871e7f"
+    },
+    {
+      "path": "apps/web/src/router.ts",
+      "sha256": "3f623cca6899b96b3b8c1902b9dc33428e34b8560a111d1312e8276459fd4c4b"
+    },
+    {
+      "path": "apps/web/src/stores/platform.ts",
+      "sha256": "b898299dc710d4294bd8f6fafae8e6989d72eef28b11852882165ecb2c24b514"
+    },
+    {
+      "path": "apps/web/src/stores/preferences.ts",
+      "sha256": "19b23f0fd727304011fa4e48b7b330f7e8e089651608bf768d773339b7877ad2"
+    },
+    {
+      "path": "apps/web/src/views/LoginView.vue",
+      "sha256": "75e2f7408528a22981822ffbd8b2254086d5a555c98c7d99866f7790d7072dda"
+    },
+    {
+      "path": "apps/web/src/views/NotFoundView.vue",
+      "sha256": "1d8a3d7e6808b3da7705a008473834c80226e6150b4ac32ec0212b814853f320"
+    },
+    {
+      "path": "apps/web/src/views/WorkbenchView.vue",
+      "sha256": "3d4fb7774d27fb172b63677084ce5c12024b5b7b842f1ead92cf6b09c7da7da0"
+    },
+    {
+      "path": "apps/web/tsconfig.json",
+      "sha256": "2d3a33b368f8e4ef57af6f217ed53e7222c6c6b4e424ea63a180b13be6861b4a"
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "sha256": "7b7e7c003f52f7a8f96434dd83fb6ce907c66659b34a0d38a4e5a2424e64c661"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "fa21da0a40d233d71350b5b77885f439c8def1a83115f243d98e5c6721f33278"
+    },
+    {
+      "path": "package.json",
+      "sha256": "b49f7458289f9b8b795d5db3ef7ebcb955f949a9d4d6e18b1ab5f903351f70c9"
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "sha256": "cd949f2232b85b6fde5b97e3c64dd3bb06db51f19e8d2f6e97c47d62dafe0d1c"
+    },
+    {
+      "path": "packages/ui/src/client.ts",
+      "sha256": "eb13fb2dccf7ac17cee1d8775b31a754816a4037d071a12d47b8fd6f49a05066"
+    },
+    {
+      "path": "packages/ui/src/setup.ts",
+      "sha256": "8a8c36332c40585b8d1dc7077dc94c04c31f9a57f26e1d18ba431bf4059fadfd"
+    },
+    {
+      "path": "packages/ui/src/styles.css",
+      "sha256": "8d9d5e36db683c24f3e73999e289787f58fe4b39be97504061c3aa6adf6f0a1a"
+    },
+    {
+      "path": "scripts/dev.mjs",
+      "sha256": "9fb23a08d007e7f28e60f999357cc64347138bf440b05e69e6b1f70b027c76df"
+    },
+    {
+      "path": "scripts/provision.ts",
+      "sha256": "24ed24c60d0b74df25d1ae9d278786a77b561a9134d76b265fe266635c24e3ce"
+    },
+    {
+      "path": "scripts/start.mjs",
+      "sha256": "7bf6271dc326918edbd50d634c1665bc681d789f48fc69bf91d1dc71e256ba6f"
+    },
+    {
+      "path": "scripts/vite.mjs",
+      "sha256": "40eac90e43c51ec9d58df387865059e3af722d5df499ae1eec1eb2d2d97adcac"
+    },
+    {
+      "path": "test/contract/gateway.test.ts",
+      "sha256": "bf266b24dffad190039be22391cdfd90362eaf21d81da899054c8397544b8e72"
+    },
+    {
+      "path": "test/e2e/workbench.spec.ts",
+      "sha256": "ef67849cb862576f87cd880327260324d0bd037ac616e60bd3965021ad82acf5"
+    },
+    {
+      "path": "test/fixtures/identities.ts",
+      "sha256": "dd416010b07cf97f186d78382acabdf46113ddff008bba8568adda9fd1f037a4"
+    },
+    {
+      "path": "test/helpers/e2e-server.ts",
+      "sha256": "cb370678f25c957094e3b38831614c32a95a521e1bac9d5f5ab50b5601138e85"
+    },
+    {
+      "path": "test/playwright.config.ts",
+      "sha256": "a18bdfaa4df3760dbf667d636be80a8b05196ca4de5cccc38e8aa6a4a2855b0e"
+    },
+    {
+      "path": "tsconfig.base.json",
+      "sha256": "f0bb84084575f4092e4c1ac340b5e8b7b38742f1b7508652eda67438c37ca30d"
+    },
+    {
+      "path": "tsconfig.gateway.json",
+      "sha256": "84aa2635d1d40278afbcced80d381ad5b7b45e26fd0e7cac5bf8f6306ef3f79f"
+    }
+  ],
+  "buildArtifacts": [
+    {
+      "path": "dist/admin/assets/index-C4HjjCYL.js",
+      "bytes": 318267,
+      "sha256": "7db33470501f280c9561f972174adb973c5c946785e01e8c31b4abc46b43a9f4"
+    },
+    {
+      "path": "dist/admin/assets/index-C4HjjCYL.js.map",
+      "bytes": 1378666,
+      "sha256": "5a3a1dfee1545d2ee6b4fe5e3e1ff9e733e7c7ab39e5ad5e23e7f20dab47b994"
+    },
+    {
+      "path": "dist/admin/assets/index-Cznc49S7.css",
+      "bytes": 32480,
+      "sha256": "60eb77da032c66c07e3e1556bc9c8fbd0a72a03862579e127563f2ac0b86ea73"
+    },
+    {
+      "path": "dist/admin/assets/NotFoundView-D8F45Hpy.js",
+      "bytes": 523,
+      "sha256": "6c53abaad8aa173ea254d3e4be3a4c18297eb51af58fecf425338e1ba5b9bb6b"
+    },
+    {
+      "path": "dist/admin/assets/NotFoundView-D8F45Hpy.js.map",
+      "bytes": 1010,
+      "sha256": "9736ef6152d0c79bf23b80379539c6eac5b69c9dcb88a73f1a5d7a13a4efd173"
+    },
+    {
+      "path": "dist/admin/assets/primeicons-C6QP2o4f.woff2",
+      "bytes": 35148,
+      "sha256": "9eea6e0bcb974ec568fdcb1eec182d3b5383a3a23899a690140b2c0167886882"
+    },
+    {
+      "path": "dist/admin/assets/primeicons-DMOk5skT.eot",
+      "bytes": 85156,
+      "sha256": "987f23eadfa70c603276a71c3c975c8d0534d9c719d8a6e3d965005e7b93747b"
+    },
+    {
+      "path": "dist/admin/assets/primeicons-Dr5RGzOO.svg",
+      "bytes": 342525,
+      "sha256": "36c54cecfca947a6913c96df884300ce14108c4d8cb1cb241969321342f890c9"
+    },
+    {
+      "path": "dist/admin/assets/primeicons-MpK4pl85.ttf",
+      "bytes": 84980,
+      "sha256": "dc895fee9f3ce1b0eaf16b4b9fab20077fc2981e6c0b332e4c97c176832fc05b"
+    },
+    {
+      "path": "dist/admin/assets/primeicons-WjwUDZjB.woff",
+      "bytes": 85056,
+      "sha256": "f5d1d2195e05b8085953aa7d50b2e77070cd1120e0100a8600771aa5ba11a01e"
+    },
+    {
+      "path": "dist/admin/index.html",
+      "bytes": 381,
+      "sha256": "21af8179d46b74e3cbc2a96e63fbdf3dcf133c003773f1a2a1e259bbec8c298e"
+    },
+    {
+      "path": "dist/node/apps/gateway/src/app.js",
+      "bytes": 12735,
+      "sha256": "9380e1c40d8d0ad7cd9eedd918070d1e8631d897224eafda566222734e8a38fe"
+    },
+    {
+      "path": "dist/node/apps/gateway/src/app.js.map",
+      "bytes": 14056,
+      "sha256": "2ef23b78351dff0925312149318a206ee24ddda40e274840d5ede89f8fb9ce24"
+    },
+    {
+      "path": "dist/node/apps/gateway/src/index.js",
+      "bytes": 1488,
+      "sha256": "8e07f84a02d3b0bd2c3383b6f14e1ad8d881409a263ab62243bd95e1c0947fed"
+    },
+    {
+      "path": "dist/node/apps/gateway/src/index.js.map",
+      "bytes": 1956,
+      "sha256": "04247efd261bf2222a46afd87a40968fbcb4059bce42629958a04516c8de6d15"
+    },
+    {
+      "path": "dist/node/apps/gateway/src/security.js",
+      "bytes": 1357,
+      "sha256": "4d960c7e72a84186b618169b045cdf6c38d4eb5da8c6ddd2c10845dd41e0daf9"
+    },
+    {
+      "path": "dist/node/apps/gateway/src/security.js.map",
+      "bytes": 1916,
+      "sha256": "c4c7887be2c3c7e1e4b3ca62344954309470772423481f64e5fe81d3cf9c6b57"
+    },
+    {
+      "path": "dist/node/apps/gateway/src/store.js",
+      "bytes": 8540,
+      "sha256": "9a7bbab8f642083e20186c2c9a4678ab89b75837f3dc3eaf1abf3b78816860ae"
+    },
+    {
+      "path": "dist/node/apps/gateway/src/store.js.map",
+      "bytes": 7149,
+      "sha256": "bcb9242561f332110ea0d5f9e716f8cd94cb7232ce14838e39618b775fa570d0"
+    },
+    {
+      "path": "dist/node/packages/contracts/src/index.js",
+      "bytes": 44,
+      "sha256": "827c148a2159c5d098f9fe33185b555382ad63931193dda5f41f6af38a6a4445"
+    },
+    {
+      "path": "dist/node/packages/contracts/src/index.js.map",
+      "bytes": 133,
+      "sha256": "02be56db1f21453d78ace44a6d35aadbcb2c40c8169d0b0ed95268f5ecb32af2"
+    },
+    {
+      "path": "dist/node/scripts/provision.js",
+      "bytes": 2933,
+      "sha256": "6b19b0d6038b1805b492e2b15227755c6563e79de8f0d10fb7eebd83a74fe0bf"
+    },
+    {
+      "path": "dist/node/scripts/provision.js.map",
+      "bytes": 3006,
+      "sha256": "e78489748054c13dd98926fe90444ecfedb3b0c241481d6c5ab916fe6168af81"
+    },
+    {
+      "path": "dist/web/assets/ConnectionStatus-BB_QHCjj.js",
+      "bytes": 70205,
+      "sha256": "10d35a5eaf7758cf2d7f19db44047fc3636ef1859bd2931ff3251b89a11519e2"
+    },
+    {
+      "path": "dist/web/assets/ConnectionStatus-BB_QHCjj.js.map",
+      "bytes": 187717,
+      "sha256": "d34477073cc9c32da3f32a97266149a1d73b42445e7a8241ea8d1141ce8b6f67"
+    },
+    {
+      "path": "dist/web/assets/index-C533bpDc.js",
+      "bytes": 259032,
+      "sha256": "ef1a87f39e91a60ad7e5b53a4e832289047e793fa422a7af7321fe9862bc5035"
+    },
+    {
+      "path": "dist/web/assets/index-C533bpDc.js.map",
+      "bytes": 1213208,
+      "sha256": "548eece2f8745242ac101ad3934b98e9ca12fdd4b05ab433a88a2fe8624b0bc5"
+    },
+    {
+      "path": "dist/web/assets/index-Cznc49S7.css",
+      "bytes": 32480,
+      "sha256": "60eb77da032c66c07e3e1556bc9c8fbd0a72a03862579e127563f2ac0b86ea73"
+    },
+    {
+      "path": "dist/web/assets/LoginView-BRUA-vw7.js",
+      "bytes": 7263,
+      "sha256": "ad77d88ac19649d2eebfb72d52ae1a6196446c546d067883c2279bd77ac9a1ec"
+    },
+    {
+      "path": "dist/web/assets/LoginView-BRUA-vw7.js.map",
+      "bytes": 14364,
+      "sha256": "fc0381f97d1c657d28f1059ba800e34bd8adccedd37684a34347a1fb9261064a"
+    },
+    {
+      "path": "dist/web/assets/NotFoundView-DyPaIC3e.js",
+      "bytes": 524,
+      "sha256": "d169c9841a86c61018cee079d01fe01c421b007421e7e7dec4f661a68b89b797"
+    },
+    {
+      "path": "dist/web/assets/NotFoundView-DyPaIC3e.js.map",
+      "bytes": 1009,
+      "sha256": "e1a7863b27f429bc32677b538605460aaedc74bde09eed7c077b7b45b5a6c736"
+    },
+    {
+      "path": "dist/web/assets/primeicons-C6QP2o4f.woff2",
+      "bytes": 35148,
+      "sha256": "9eea6e0bcb974ec568fdcb1eec182d3b5383a3a23899a690140b2c0167886882"
+    },
+    {
+      "path": "dist/web/assets/primeicons-DMOk5skT.eot",
+      "bytes": 85156,
+      "sha256": "987f23eadfa70c603276a71c3c975c8d0534d9c719d8a6e3d965005e7b93747b"
+    },
+    {
+      "path": "dist/web/assets/primeicons-Dr5RGzOO.svg",
+      "bytes": 342525,
+      "sha256": "36c54cecfca947a6913c96df884300ce14108c4d8cb1cb241969321342f890c9"
+    },
+    {
+      "path": "dist/web/assets/primeicons-MpK4pl85.ttf",
+      "bytes": 84980,
+      "sha256": "dc895fee9f3ce1b0eaf16b4b9fab20077fc2981e6c0b332e4c97c176832fc05b"
+    },
+    {
+      "path": "dist/web/assets/primeicons-WjwUDZjB.woff",
+      "bytes": 85056,
+      "sha256": "f5d1d2195e05b8085953aa7d50b2e77070cd1120e0100a8600771aa5ba11a01e"
+    },
+    {
+      "path": "dist/web/assets/WorkbenchView-D9saJi-3.js",
+      "bytes": 35245,
+      "sha256": "276c806488ab902fc0777b20797ea15d892afc820ee40d527930311d6c4ab8df"
+    },
+    {
+      "path": "dist/web/assets/WorkbenchView-D9saJi-3.js.map",
+      "bytes": 83541,
+      "sha256": "cebf38c8b47a02fc59a671f9a5a0eb38438480bd05c5f7eab915d48594dc5a3a"
+    },
+    {
+      "path": "dist/web/index.html",
+      "bytes": 464,
+      "sha256": "72f403141685f91c89d067f26aa5245c2a26af66cb952351ca7c7393e89be3dc"
+    }
+  ]
+}

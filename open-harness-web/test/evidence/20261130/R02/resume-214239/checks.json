@@ -1,0 +1,22 @@
+{
+  "recordedAt": "2026-11-30T21:46:10+08:00",
+  "round": "R02",
+  "implementation": "DONE",
+  "engineeringAcceptance": "PASS",
+  "manualAcceptance": "PENDING",
+  "build": "PASS",
+  "api": {
+    "passed": 11,
+    "failed": 0
+  },
+  "browser": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "retries": 0
+  },
+  "sourceChangedDuringResume": false,
+  "baseline": "PENDING_VERIFICATION",
+  "nativeCalls": [],
+  "nextRound": "R03_NOT_AUTHORIZED"
+}

@@ -1,13 +1,11 @@
-import type { BootstrapResponse, HealthResponse } from '../../../packages/contracts/src/index.js'
-
-async function getJson<T>(url: string): Promise<T> {
-  const response = await fetch(url, { credentials: 'same-origin', cache: 'no-store', signal: AbortSignal.timeout(5000) })
-  if (!response.ok) throw new Error('服务状态读取失败，请稍后重试。')
-  const payload: unknown = await response.json()
-  if (!payload || typeof payload !== 'object') throw new Error('服务返回了无效状态。')
-  return payload as T
-}
+import { bootstrap, request } from '../../../packages/ui/src/client'
+import type { HealthResponse, WebSession, WebUser } from '../../../packages/contracts/src/index'
 export const api = {
-  health: () => getJson<HealthResponse>('/health'),
-  bootstrap: () => getJson<BootstrapResponse>('/api/v1/bootstrap'),
+  health: () => request<HealthResponse>('/health'),
+  bootstrap,
+  login: (username: string, password: string) => request<{ user: WebUser; csrfToken: string }>('/api/v1/auth/login', 'POST', { username, password }),
+  logout: () => request<void>('/api/v1/auth/logout', 'POST', {}),
+  listSessions: () => request<{ sessions: WebSession[] }>('/api/v1/sessions'),
+  createSession: (title: string) => request<{ session: WebSession }>('/api/v1/sessions', 'POST', { title }),
+  getSession: (id: string) => request<{ session: WebSession }>('/api/v1/sessions/' + encodeURIComponent(id)),
 }

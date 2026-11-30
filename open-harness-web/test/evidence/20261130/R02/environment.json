@@ -1,0 +1,24 @@
+{
+  "recordedAt": "2026-11-30T11:36:54.407Z",
+  "platform": "win32",
+  "release": "10.0.26200",
+  "arch": "x64",
+  "cpuModel": "13th Gen Intel(R) Core(TM) i5-13500H",
+  "cpuLogicalCount": 16,
+  "totalMemoryGiB": 15.73,
+  "node": "v24.17.0",
+  "sqlite": "3.53.0",
+  "desktopViewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "mobileViewport": {
+    "width": 390,
+    "height": 844
+  },
+  "realPhone": "NOT_PROVIDED",
+  "representativeDataset": "R02 test identities and native-pending sessions, no message load",
+  "browser": "Chrome",
+  "browserVersion": "158.0.8127.37",
+  "playwright": "1.65.1"
+}

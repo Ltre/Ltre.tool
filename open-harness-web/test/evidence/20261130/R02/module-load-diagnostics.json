@@ -1,0 +1,20 @@
+[
+  {
+    "path": "/@fs/E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/node_modules/.vite/deps/primevue_textarea.js",
+    "error": "net::ERR_ABORTED"
+  },
+  {
+    "path": "/@fs/E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/node_modules/.vite/deps/primevue_drawer.js",
+    "error": "net::ERR_ABORTED"
+  },
+  {
+    "path": "/@fs/E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/node_modules/.vite/deps/primevue_textarea.js",
+    "status": 504,
+    "body": ""
+  },
+  {
+    "path": "/@fs/E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/node_modules/.vite/deps/primevue_drawer.js",
+    "status": 504,
+    "body": ""
+  }
+]
