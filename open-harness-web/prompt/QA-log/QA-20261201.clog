@@ -1,0 +1,170 @@
+==================== TOOL-20261201-REMOTE-INIT ====================
+类型：辅助工具维护／非开发轮次
+原始提问时间未提供；首次记录2026-12-01 01:36:54 +08:00，AI回复记录01:41:38 +08:00（clock工具UTC换算）
+分支dev/2611-s1-Q1；HEAD aa1e9e87028f70bf0c713d5539e942ee411264e9
+关联日志：doc/dev-log/dev-20261201.md 同ID；验收：doc/acceptance/20261201-tool-auto-私有远程测试初始化.md
+
+[用户原文，按顺序；各补充原始时间未提供]
+你写个脚本，方便我在别的电脑开发时，也能自动生成这些目录框架和空的配置文件
+脚本放到 open-harness-web/tool 目录
+
+注意路径相对性，保证我进入 open-harness-web/tool 目录内执行脚本，也不会生成错位置
+
+tool 目录不仅有这个脚本，以后会有别的脚本，所以你在tool里的readme就不要只照顾这个脚本，你应该在tool里建立子文件夹放这个脚本和对应的readme。而tool层的readme则是宽泛的说明
+
+对了，现在继续遵循 AGENTS.md 的通用工作规则和偏好
+
+[AI可见过程与可公开决策摘要]
+我会在 open-harness-web/tool 添加初始化脚本，生成私有远程测试目录和待填写的配置模板；已有文件会保留，并检查 Git 忽略规则。
+脚本已通过自身文件位置定位项目根目录，不依赖当前工作目录。我会从 open-harness-web/tool 内再运行一次，确认仍生成到项目下的 .local/remote-test/，并核对已有配置内容未变。
+已从仓库根目录、子项目根目录和 tool 目录运行验证，生成位置都正确，重复运行也保留了原文件。私有路径已确认被 Git 忽略。Windows 的文件权限需要另行设置，脚本会在填写凭据前提示检查。
+我会改为 tool/remote-test/ 存放脚本和专用说明，tool/README.md 作为通用工具索引。移动后会重新验证项目根目录、tool 目录和脚本子目录这三种运行位置。
+会继续遵循现有 AGENTS.md：本次只完成辅助工具及必要验证，补齐日志、QA 和验收记录；保留你的已有改动，进度不跨轮，Git title 与 description 分开提供，不暂存、提交、推送或操作分支。
+以上为可见文字内容（省略界面行内Markdown标记）；未提供其他可逐字访问的思考输出，不记录隐藏内部思维链。
+
+[操作与测试记录]
+当前分支dev/2611-s1-Q1，起始HEAD aa1e9e87028f70bf0c713d5539e942ee411264e9，用户未指定新分支、无异常证据，沿用当前分支；初始Git工作区与暂存区为空。执行中用户prompt/prompt-261120.md出现外部修改，保留且不纳入本次增删。原tool目录不存在，以上新增文件以本次起始不存在为基准，私有模板首次运行实际创建。生成目录由import.meta.url向上两级定位，非cwd；Git忽略/跟踪检查先于生成，wx排他创建避免覆盖，lstat拒绝链接/错误类型。无SSH连接、无安装、无产品构建、无跨轮。
+实际执行node --check、首次生成、重复运行，最终通过Node断言从仓库根/子项目根/tool/tool-remote-test四种cwd启动，返回0且输出同一项目私有目录；逐字节比对两个配置不变，JSON可解析且host为空，错误位置及旧脚本入口不存在；--invalid返回1。git check-ignore -v命中项目.gitignore第9行.local/，git ls-files私有目录为空，git diff --check通过。Windows ACL初步尝试中icacls报告0但读回仍有继承权限，故撤去自动ACL设置，最终脚本只提示人工检查，不宣称已保护；Linux/macOS权限行为未实测。移动文件的首份apply_patch因同一文件既移出又新增而整体拒绝，拆分补丁后成功，无文件丢失。
+
+[AI正式回答原文]
+已按通用规则完成，工具结构为：
+
+```text
+tool/
+├── README.md
+└── remote-test/
+    ├── README.md
+    └── init-remote-test.mjs
+```
+
+进入 `open-harness-web/tool` 后运行：
+
+```powershell
+node remote-test/init-remote-test.mjs
+```
+
+也可以进入 `tool/remote-test` 后运行 `node init-remote-test.mjs`。输出始终位于项目根目录的 `.local/remote-test/`，已有配置不会覆盖。
+
+已验证四种工作目录、重复运行、Git 忽略和无效参数拒绝。Windows 文件权限仍需在填写凭据前自行检查。
+
+[工具说明](E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/tool/remote-test/README.md)。未连接 VPS，未操作分支或暂存、提交、推送。
+
+**Title**
+
+```text
+chore(open-harness-web): 添加私有远程测试目录初始化工具
+```
+
+**Description**
+
+```text
+- 新增tool通用索引，将远程测试初始化脚本和专用说明放入tool/remote-test。
+- 按脚本位置定位项目，生成被Git忽略的空SSH配置、known_hosts和私有输出目录；保留已有文件，检查跟踪状态并拒绝链接和错误类型。
+- 验证四种工作目录、重复执行及无效参数拒绝，补齐验收、开发日志和QA；Windows ACL需自行检查，Linux行为尚未实测。
+- 未修改核心指引或开发计划，未连接VPS，未暂存、提交、推送或操作分支。
+```
+
+[本次已修改文件与增删行数]
+| 动作 | 项目相对路径 | 新增 | 删除 |
+| --- | --- | ---: | ---: |
+| 新建 | tool/README.md | +18 | -0 |
+| 新建 | tool/remote-test/README.md | +50 | -0 |
+| 新建 | tool/remote-test/init-remote-test.mjs | +102 | -0 |
+| 新建 | doc/acceptance/20261201-tool-auto-私有远程测试初始化.md | +19 | -0 |
+| 新建 | doc/dev-log/dev-20261201.md | +45 | -0 |
+| 新建 | prompt/QA-log/QA-20261201.clog | +98 | -0 |
+| 新建（Git忽略） | .local/remote-test/ssh-connection.json | +8 | -0 |
+| 新建（Git忽略） | .local/remote-test/known_hosts | +0 | -0 |
+相对本次开始时不存在的文件；用户prompt外部改动排除；记录自引用以最终落盘计数。
+
+[可复制Git文本]
+**Title**
+
+```text
+chore(open-harness-web): 添加私有远程测试目录初始化工具
+```
+
+**Description**
+
+```text
+- 新增tool通用索引，将远程测试初始化脚本和专用说明放入tool/remote-test。
+- 按脚本位置定位项目，生成被Git忽略的空SSH配置、known_hosts和私有输出目录；保留已有文件，检查跟踪状态并拒绝链接和错误类型。
+- 验证四种工作目录、重复执行及无效参数拒绝，补齐验收、开发日志和QA；Windows ACL需自行检查，Linux行为尚未实测。
+- 未修改核心指引或开发计划，未连接VPS，未暂存、提交、推送或操作分支。
+```
+
+[收尾]
+未连接VPS，未改AGENTS/Readme/计划/进度，未暂存、提交、推送或操作分支。
+==================== END TOOL-20261201-REMOTE-INIT ====================
+
+==================== TOOL-20261201-LOCAL-SETUP-RENAME ====================
+类型：工具维护／非开发轮次
+用户原始提问时间未提供；首次记录2026-12-01 01:47:50 +08:00（clock工具UTC换算）；AI答复记录时间2026-12-01 01:49:29 +08:00（clock工具UTC换算）。
+项目open-harness-web；分支dev/2611-s1-Q1；HEAD aa1e9e87028f70bf0c713d5539e942ee411264e9
+关联日志doc/dev-log/dev-20261201.md；验收doc/acceptance/20261201-tool-auto-私有远程测试初始化.md
+
+[用户问题原文]
+remote-test  这个名字取太烂了。根本这个脚本不是远程测试，而是为远程测试做准备的操作，例如生成 open-harness-web/.local 目录框架和空文件
+
+[AI可见过程与可公开决策摘要]
+我会将工具目录改为 tool/local-setup/，脚本改为 init-private-config.mjs，明确它负责初始化本机私有目录和配置模板。同步修改说明，并重新验证运行位置。（内容同可见说明，省略Markdown标记）
+未提供其他可逐字访问的思考输出，不记录隐藏内部思维链。
+
+[操作与测试]
+非开发轮次，沿用dev/2611-s1-Q1，HEAD aa1e9e87028f70bf0c713d5539e942ee411264e9，暂存区空；原工具/验收/日志/QA仍未跟踪，按本次开始快照比较真实增量，不重算为整份新增。保留prompt/prompt-261120.md用户已有修改。工具移至local-setup，脚本改名init-private-config.mjs，import.meta.url向上两级仍指向项目根。工具初始化本机.local框架；已有.local/remote-test作为连接资料目录保留，不移动或读取输出凭据到记录中。
+node --check新脚本退出0；Node内置断言从仓库根、子项目根、tool和tool/local-setup四种cwd运行均退出0，输出同一项目目录；两个现有私有配置逐字节未变，未生成错位.local，旧入口不存在。移除已确认路径为本项目tool/remote-test的空目录，未递归删除。git diff --check通过。未运行产品构建、远程SSH、Linux测试或新的开发轮次。
+
+[AI正式回答原文]
+已改为 **`tool/local-setup/init-private-config.mjs`**，对应“本机私有环境初始化”，并同步修改工具索引和专用说明。
+
+进入 `open-harness-web/tool` 后运行：
+
+```powershell
+node local-setup/init-private-config.mjs
+```
+
+已重新验证四种工作目录：输出位置正确，已有配置未被覆盖。
+
+**Title**
+
+```text
+refactor(open-harness-web): 明确本机私有环境初始化工具命名
+```
+
+**Description**
+
+```text
+- 将工具移至tool/local-setup，脚本更名为init-private-config.mjs，突出本机目录和空配置初始化职责。
+- 更新通用工具索引、专用说明和帮助信息；保留现有私有数据位置与内容。
+- 通过语法检查和四种工作目录验证，追加验收、开发日志及QA；未暂存、提交、推送或操作分支。
+```
+
+[本次已修改文件与增删行数]
+| 动作 | 项目相对路径 | 新增 | 删除 |
+| --- | --- | ---: | ---: |
+| 修改 | tool/README.md | +1 | -1 |
+| 移动并修改 | tool/remote-test/README.md → tool/local-setup/README.md | +9 | -7 |
+| 移动并修改 | tool/remote-test/init-remote-test.mjs → tool/local-setup/init-private-config.mjs | +1 | -1 |
+| 修改 | doc/acceptance/20261201-tool-auto-私有远程测试初始化.md | +10 | -0 |
+| 修改 | doc/dev-log/dev-20261201.md | +41 | -0 |
+| 修改 | prompt/QA-log/QA-20261201.clog | +72 | -0 |
+已有未跟踪文件依本次快照计算增量，移动单列旧新路径，历史日志字节前缀保持。
+
+[可复制Git文本]
+**Title**
+
+```text
+refactor(open-harness-web): 明确本机私有环境初始化工具命名
+```
+
+**Description**
+
+```text
+- 将工具移至tool/local-setup，脚本更名为init-private-config.mjs，突出本机目录和空配置初始化职责。
+- 更新通用工具索引、专用说明和帮助信息；保留现有私有数据位置与内容。
+- 通过语法检查和四种工作目录验证，追加验收、开发日志及QA；未暂存、提交、推送或操作分支。
+```
+
+[收尾]
+未暂存、提交、推送或操作分支。
+==================== END TOOL-20261201-LOCAL-SETUP-RENAME ====================
