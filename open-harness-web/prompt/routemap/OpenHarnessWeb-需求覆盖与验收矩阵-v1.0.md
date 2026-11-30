@@ -162,7 +162,7 @@ R48 的短测和长测启动仅占其 90 分钟开发预算。R48 启动的持�
 | --- | --- | --- | --- |
 | SCOPE-01 | 从零开发；Node.js/TS + Fastify、Vue 3/TS + Vite、PrimeVue/Tailwind 统一 Codex 风格；第三方工程只借鉴，不 Fork 为底座，不未经许可复制代码/商标资源；覆盖 U24 新决定及 Q/X 相关项 | R01～R02、R24、R50 | NOT_RUN |
 | SCOPE-02 | 仅 Codex App Server；预留 HarnessAdapter，不做假 Harness 切换，不用 Agents API、codex --remote 或浏览器直连原生 stdio/RPC | R02～R03、R05～R06、R12、R17～R18、R50 | NOT_RUN |
-| SCOPE-03 | 成员只有 Web 登录；无 Linux/SSH/UID 配置、Codex 登录/注销/重绑/设备码，管理员后台维护；不是 SSH/Shell/远程桌面控制台 | R01～R02、R11～R13、R24、R42、R48 | NOT_RUN |
+| SCOPE-03 | 成员只有 Web 登录；无 Linux/SSH/UID 配置、Codex 登录/注销/重绑/设备码，管理员后台维护；前后台独立应用/构建入口及两个域名，前台不承载后台页面/API、前台身份不自动授予后台，分别限定会话及跨站请求并由服务端检查管理员能力；不是 SSH/Shell/远程桌面控制台 | R01～R02、R11～R13、R24、R42～R43、R46、R48 | NOT_RUN |
 | SCOPE-04 | 无手机/电脑本地目录同步、mydir、上传后粘贴 CLI 路径流程；目录使用 workspace/inbox/rules/skills/shared 及已定内部目录，无 skill/sills/outbox/custom | R04、R09、R12、R15、R31～R41、R48 | NOT_RUN |
 | SCOPE-05 | 无会话 Fork、旧 CLI Thread 导入/接管、CLI/Web 同时控制、不同 Web 用户协作同会话；同用户多标签允许且须互斥一致 | R02、R06、R15～R16、R18～R19、R25、R48 | NOT_RUN |
 | SCOPE-06 | workspace 直接网盘管理/下载；shared 仅消息交付且成员只读；Codex 工具只获 workspace，可信 Worker 管当前 sessionN | R04、R07、R09、R12、R31～R36、R48 | NOT_RUN |

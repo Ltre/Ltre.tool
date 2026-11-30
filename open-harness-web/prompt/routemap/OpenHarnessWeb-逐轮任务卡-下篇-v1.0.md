@@ -91,16 +91,16 @@
 
 ### R42｜后台身份、认证、策略与配额界面
 
-- **前置**：R02、R11、R12、R13、R14、R17、R24、R30；本轮使用前段已实现的管理服务，不重做身份和认证底座。
-- **本轮工作**：接入 Web 用户启停、UID 绑定／创建、实例状态、管理员原生登录／失效重登／重绑、clientInfo.name 双重解锁、模型能力策略及资源配额界面，统一管理员导航和错误反馈。
-- **交付物**：建议 `apps/web/src/features/admin/UsersPage.vue`、`apps/web/src/features/admin/AccountsPage.vue`、`apps/web/src/features/admin/PoliciesPage.vue`、`test/browser/admin-settings.spec.ts`。
+- **前置**：R02、R11、R12、R13、R14、R17、R24、R30；本轮沿用R02已建立的独立域名后台及前段管理服务，不重做身份和认证底座，不是后台首次开发。
+- **本轮工作**：接入 Web 用户启停、UID 绑定／创建、实例状态、管理员原生登录／失效重登／重绑、clientInfo.name 双重解锁、模型能力策略及资源配额界面，在独立后台统一管理员导航和错误反馈，不能回装到成员前台。
+- **交付物**：建议 `apps/admin/src/features/UsersPage.vue`、`apps/admin/src/features/AccountsPage.vue`、`apps/admin/src/features/PoliciesPage.vue`、`test/browser/admin-settings.spec.ts`。
 - **验收**：管理员完成测试成员建立与认证维护、策略和配额修改；首次成功 OpenAI 登录后客户端名锁定，两次明确确认才解锁修改并留痕；普通成员及伪造角色请求均失败，取消任一步确认不改值，认证秘密不持久进入 DB／日志，日常管理员任务也不以 root 执行 Codex。
 
 ### R43｜全员聊天、风险审计与任务干预
 
 - **前置**：R11、R14、R18、R19、R20、R22、R27、R30、R42。
-- **本轮工作**：提供仅后台授权的所有成员聊天与风险查询、全局队列／资源／错误诊断和受控取消／中断／重试，记录管理员查看聊天及管理操作，复用既有任务／审批状态机。
-- **交付物**：建议 `apps/gateway/src/admin/audit-routes.ts`、`apps/web/src/features/admin/AuditPage.vue`、`apps/web/src/features/admin/DiagnosticsPage.vue`、`test/security/admin-operations.test.ts`。
+- **本轮工作**：在独立后台提供仅管理员授权的所有成员聊天与风险查询、全局队列／资源／错误诊断和受控取消／中断／重试，记录管理员查看聊天及管理操作，复用既有任务／审批状态机。
+- **交付物**：建议 `apps/gateway/src/admin/audit-routes.ts`、`apps/admin/src/features/AuditPage.vue`、`apps/admin/src/features/DiagnosticsPage.vue`、`test/security/admin-operations.test.ts`。
 - **验收**：获授权管理员能读两名成员完整聊天并定位任务／审批，查看行为可追溯；普通成员、停用管理员和越权筛选均被拒绝；并发干预只结算一次，不产生任意 Shell 或扩大权限，Token 与完整私聊不扩散到普通应用日志／第三方遥测，异常有明确管理员处置动作。
 
 ### R44｜基线采集、漂移和兼容 runner
@@ -120,7 +120,7 @@
 ### R46｜最终安装包、真实预检与备份恢复
 
 - **前置**：R07、R09、R10、R12、R20、R22、R39、R41、R43、R45。
-- **本轮工作**：把已有服务／安全配置打包到 `dist/`，形成 Linux systemd／TLS 安装交付，复用 POC 预检并覆盖新增 UID／内核或策略变化；执行 SQLite／WAL、事件、配置及 workspace 一致备份和恢复，增量加入安装与恢复失败注入脚本。
+- **本轮工作**：把已有服务／安全配置打包到 `dist/`，形成前后台双域名HTTPS反向代理与独立应用构建的Linux systemd／TLS安装交付，复验两站页面/API暴露及Cookie/Origin/CSRF/管理员鉴权边界；复用 POC 预检并覆盖新增 UID／内核或策略变化；执行 SQLite／WAL、事件、配置及 workspace 一致备份和恢复，增量加入安装与恢复失败注入脚本。
 - **交付物**：建议 `scripts/package-release.ts`、`scripts/openhw-preflight.ts`、`scripts/openhw-backup.ts`、`scripts/openhw-restore-check.ts`、`deploy/systemd/`、`deploy/proxy/`、`test/install/package-recovery.linux.test.ts`。
 - **验收**：干净 Linux 从最终包而非开发服务器启动 UI／API／Worker／转换器，Gateway 非 root 且无成员 HOME ACL，实际受限 UID 的 bwrap／seccomp／编译有效；预检失败拒绝新任务、不改全局安全参数或回退全访问；备份恢复后 session／thread 映射、事件水位和文件哈希一致，DB／WAL／缺段故障明确拒绝不一致恢复，原生数据只以官方允许的保密只读方式备份并经官方流程验证。
 

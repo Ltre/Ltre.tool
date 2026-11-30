@@ -96,6 +96,17 @@ OpenHarnessWeb 是安装在家庭 Linux 中央电脑上的多用户 AI Harness W
 - 家庭自用**使用已登录的本地 Codex CLI/App Server 不需要另行申请 OpenAI API Key、API 项目注册或 Agents API 权限**；仍须遵守账号授权、网络和官方服务条件。企业/商业化另行审视。
 - `clientInfo.name` 在初始化页面由管理员填写，整个安装全局统一。**首个 OpenAI/Codex 账号成功登录后锁定**；后续仅管理员在后台完成两次明确解锁确认后修改，写入审计；标识不冒充官方客户端，也不包含 UID/邮箱/验证码。版本用 `clientInfo.version` 单独更新。
 
+### 3.4 前台与后台独立域名【2026-11-30 用户新增】
+
+成员前台与管理员后台必须作为**两个独立 Web 应用/构建入口、两个域名**运行：前台使用 `apps/web/`，后台使用 `apps/admin/`。可共享自研组件/业务服务，不将后台仅做成成员站点内的 `/admin` 路由。具体域名由部署配置指定，不在源码固定真实域名。
+
+- 成员域名不承载后台页面或管理 API 入口；部署代理和 Gateway 按站点限定公开范围。后台每个操作仍需服务端管理员身份/能力检查，域名不构成授权。
+- 前后台分别限定 Web 会话 Cookie 和 Origin/CSRF 检查，前台登录不自动取得后台身份；不靠父域共享 Cookie、通配 CORS 或客户端自报角色跨越边界。
+- R02开始拆分独立后台入口、登录与最小管理员初始化，R11/R13接管理服务，R42/R43完善完整控制台；最终双域名 HTTPS 部署在R46复验。
+- R01已有同站管理页只属历史框架预览，须在R02迁出；既有PASS不证明新增双域名要求已实现。
+
+变更来源与影响见[独立域名变更记录](../../routemap/change-requests/20261130-前后台独立域名与后台开发安排.md)。
+
 ## 4. 首版功能需求：聊天与会话
 
 ### 4.1 会话全生命周期【全部首版】
@@ -236,7 +247,8 @@ OpenHarnessWeb 是安装在家庭 Linux 中央电脑上的多用户 AI Harness W
 
 ```mermaid
 flowchart TB
-    B["浏览器：Vue 3 工作台"] -->|HTTPS / WebSocket| G["Node.js Web Gateway：非 root"]
+    B["成员浏览器：前台域名 / Vue 3 工作台"] -->|HTTPS / WebSocket| G["Node.js Web Gateway：非 root"]
+    A["管理员浏览器：独立后台域名 / Vue 3 管理程序"] -->|"HTTPS / 管理员鉴权"| G
     G -->|"鉴权业务 RPC / 文件流"| W["会话 Worker：每 session 独立"]
     G -->|"受限管理 IPC"| R["root Broker：仅后台白名单"]
     R -->|"固定 UID/GID / 生命周期"| U["每 Linux UID 一个 Codex App Server"]
