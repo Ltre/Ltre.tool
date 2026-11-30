@@ -1584,3 +1584,112 @@ docs(open-harness-web): 记录R02人工功能测试范围与步骤
 [收尾]
 仅追加开发日志与QA；未运行新测试，未更新进度/验收结果，未暂存、提交、推送或操作分支。
 ==================== END DOC-20261130-R02-FUNCTIONAL-TEST-ADVICE ====================
+
+==================== DOC-20261130-WINDOWS-UBUNTU-TESTING ====================
+条目ID：DOC-20261130-WINDOWS-UBUNTU-TESTING
+类型：环境与测试方案讨论／非开发轮次；关联R02与未来R05～R13
+用户提问时间：原始提问时间未提供
+首次记录时间：2026-11-30 22:44:52 +08:00（clock工具UTC换算）
+AI回复记录时间：2026-11-30 22:48:55 +08:00（clock工具UTC换算）
+项目/分支：open-harness-web／dev/2611-s1-Q1；HEAD 9eed78059a492a0a5e471af299f36ff40afa9136；起始工作区及暂存区无输出，ahead 1
+开发日志：doc/dev-log/dev-20261130.md 同ID；进度：doc/dev-progress/status.md
+
+[用户问题原文]
+目前处于windows11上开发，目标部署是中央电脑的linux环境（Ubuntu 22以上系统）
+
+所以本地windows怎么测？尤其是之后几轮应该就要测试后台管理员创建linux用户并启动codex-cli实例，以及前台web用户实测使用以codex-cli为基础的测试
+
+[AI思考输出／可见分析摘要]
+我会先核对计划中 Linux 用户、Codex 实例和隔离测试的安排，再查 Ubuntu、WSL 与 Codex 官方资料，给出 Windows 本地和中央 Linux 电脑分别怎么测的方案。
+这部分涉及 Codex 的正式接入方式，我会按 `openai-docs` 技能核对官方文档。项目当前采用官方 App Server 的本地 stdio 协议；后台启动的应是各 Linux UID 下的 App Server，前台通过平台业务 API 使用它。
+计划里的时间点已核对：R05 做 Linux 预检，R06 在隔离测试 UID 下跑通真实文本对话，R11～R13 再补齐后台创建或绑定 UID、实例生命周期和 Codex 登录维护。Windows 可以继续承担编辑和浏览器测试；从 R05 起，Linux 链路需要在实际 Ubuntu 环境中验证。
+可公开决策摘要：当前Web user:add只创建平台账号；真实UID/认证/沙盒要在Ubuntu实测。建议已有中央机隔离测试区时直接Windows SSH运维及浏览器联调，否则准备整台Ubuntu测试虚拟机，WSL2作为可选联调环境；不把测试VM改成每会话隔离底座。按现计划R06使用预建测试UID完成真实文本闭环，R11～R13接后台UID/生命周期/认证必要表单，R42～R43完善控制台；提前完整后台链路需另调拆分，本次未改计划。Ubuntu22以上需逐版本验证，不能把WSL成功推广成目标安全验收。记录用户环境澄清，不宣称环境已搭建或兼容已通过。
+未提供其他可逐字访问的思考输出，不记录隐藏内部思维链。
+
+[操作与测试记录]
+读取Readme→AGENTS、当前进度、兼容档案README/baseline/security-invariants/rpc-allowlist、需求中的身份/进程/认证/安全与环境体检条款、R05～R13任务卡及双域名有效变更；依openai-docs技能查官方App Server说明，Microsoft的WSL版本/systemd/文件系统/网络说明及Ubuntu AppArmor/userns说明。只读Git核对分支dev/2611-s1-Q1、HEAD 9eed78059a492a0a5e471af299f36ff40afa9136、ahead 1，起始工作区与暂存区均无输出。用户未指定其他分支，无冲突证据。Get-Command确认wsl.exe存在；受限环境执行wsl --list --verbose退出1、WSL/E_ACCESSDENIED，按工具要求申请只读提权后重试，退出1且输出存在编码问题，不能据此确认已装可用发行版。未安装/更新WSL、创建UID、修改系统配置、启停服务、调用Codex原生接口或执行产品测试/构建。搜索仅采信官方资料，未采用第三方搜索结果作为结论。
+本次没有形成新的自动/人工/外部验收结果；未启动新开发轮次或安装Linux环境。
+
+[AI正式回答原文]
+**Windows 11 可以继续作为开发机；从 R05 起，Linux 专属的后端与原生测试必须实际运行在 Ubuntu 中。** Windows 负责编辑代码、打开前后台网页和操作测试，Ubuntu 负责创建 UID、运行服务及 Codex。
+
+目前 R02 的 `npm run user:add` 只创建平台 Web 账号，尚不创建 Linux 用户，也不会启动 Codex。
+
+**测试环境怎么选**
+
+| 环境 | 适合验证什么 | 验收边界 |
+| --- | --- | --- |
+| Windows 原生 | 当前登录、会话保存、前后台权限、布局及平台 API | 不能证明 Linux 用户、systemd 和 Linux 沙盒有效 |
+| WSL2＋Ubuntu | 日常 Linux 联调、真实 UID、App Server 协议、浏览器对话 | 必须实测可用性，结果只代表该 WSL 环境 |
+| Windows 上的完整 Ubuntu 虚拟机 | 创建用户、systemd、进程生命周期、权限和沙盒综合测试 | 尽量匹配中央电脑版本，最终仍在目标机复验 |
+| 中央电脑的隔离测试环境 | 目标内核、安全策略、正式运行方式及部署回归 | 使用专用测试 UID、目录和数据，保护现有使用环境 |
+
+WSL2 使用真实 Linux 内核，并支持 systemd，因此可以做真实联调。[微软 WSL 说明](https://learn.microsoft.com/en-us/windows/wsl/compare-versions) 但它的内核和系统配置仍可能与中央电脑不同；Ubuntu 24.04 的 AppArmor/user namespace 限制就需要针对目标环境实测。[Ubuntu 官方说明](https://documentation.ubuntu.com/release-notes/24.04/)
+
+**我的建议：中央电脑已有可用的隔离测试区域，就从 Windows 通过 SSH 部署和诊断，浏览器连接其测试站点；否则先准备一台本机 Ubuntu 虚拟机。WSL2 可以作为方便的日常联调环境。** 虚拟机承载整套测试系统，内部仍按项目规定使用每 UID App Server、每会话 Worker 和原生沙盒。
+
+**接下来几轮怎么测**
+
+现行[任务卡](E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/prompt/routemap/OpenHarnessWeb-逐轮任务卡-v1.0.md)的安排是：
+
+| 阶段 | Linux 上实际验证的内容 |
+| --- | --- |
+| R03～R04 | 继续完善消息、任务和文件的早期功能，同时准备 Linux 测试环境 |
+| R05 | 检查 Ubuntu/内核、systemd、userns、cgroup、沙盒，以及固定 Codex 版本与 Schema；验证最小访问边界 |
+| R06 | 使用维护者预先准备的测试 UID 和有效官方登录，完成前台真实文本发送、增量回复、中断及恢复 |
+| R07～R10 | 同 UID 两会话、跨 UID、文件及凭据边界、受控执行和失败关闭 |
+| R11～R13 | 接入后台创建或绑定 UID、受管实例启停重启、管理员 Codex 登录维护及必要表单 |
+
+所以，**R06 可以开始真实 Codex 对话测试；“管理员在后台创建 Linux 用户并完成认证，再让成员使用”的完整链路按现计划在 R11～R13 接通。** R42～R43再完善管理控制台。如果希望这条后台链路也提前到 R06，需要调整任务拆分；当前没有修改计划。
+
+这里的接入方式是后台按 UID 启动官方 `codex app-server`，通过本地 stdio 协议处理认证、Thread、turn 和事件；普通 Web 成员使用平台接口。[OpenAI App Server 文档](https://learn.chatgpt.com/docs/app-server)
+
+**具体怎样准备和执行**
+
+1. Ubuntu 版本先与中央电脑选定版本一致。“Ubuntu 22 以上”需要形成版本测试矩阵，不能凭单一环境通过就宣称全部兼容。
+2. 在 Ubuntu 的 Linux 文件系统中准备受控源码副本、Linux Node/依赖和独立测试数据库。Windows 与 Linux 各自安装依赖；UID 的 HOME、Codex 状态及 workspace 放在 Linux 文件系统中。[微软文件存储建议](https://learn.microsoft.com/en-us/windows/wsl/filesystems)
+3. Linux 阶段将前后台 Gateway、Broker、Supervisor、Worker 和 App Server 放在同一个 Ubuntu 测试环境内运行。Windows 浏览器访问两个测试入口；验证域名和 Cookie 时使用两个测试域名及 HTTPS，并配置匹配的 Host/Origin。
+4. 后台能力接通后，逐项检查：创建 Web 成员是否产生正确 UID 绑定与目录权限；实例是否以该 UID 运行且不重复启动；管理员官方认证是否有效；成员能否收到真实回复、取消及恢复会话。
+5. 再准备两个测试 UID、每 UID 两个会话，验证不串消息、不能读取彼此文件或凭据，重启后能恢复；沙盒失败时任务应明确拒绝启动。Gateway 保持非 root，创建 UID 等特权动作由受限 Broker 执行。
+
+**下一步应在 R05 前准备好 Ubuntu 测试环境，并确定中央电脑的具体 Ubuntu 版本。** 本次只核对方案和记录问答，没有安装环境、创建系统用户或执行原生测试。
+
+**Title**
+
+```text
+docs(open-harness-web): 记录Windows开发与Ubuntu原生联调方案
+```
+
+**Description**
+
+```text
+- 明确Windows、WSL2、Ubuntu虚拟机与中央电脑的测试职责，以及R05至R13的Linux和真实Codex验证安排。
+- 记录后台UID管理、App Server生命周期、官方认证、前台对话及双UID双会话隔离的测试步骤和验收边界。
+- 仅追加开发日志与问答；未安装环境、修改产品代码或计划，未执行原生测试，未暂存、提交、推送或操作分支。
+```
+
+[本次已修改文件与增删行数]
+| 动作 | 项目相对路径 | 新增 | 删除 | 比较基准 |
+| --- | --- | ---: | ---: | --- |
+| 追加 | doc/dev-log/dev-20261130.md | +38 | -0 | 本次请求写入前快照 |
+| 追加 | prompt/QA-log/QA-20261130.clog | +109 | -0 | 本次请求写入前快照 |
+按本次写入前快照比较，包括已有未提交文件仅计本次增量；历史字节保留。
+
+[可复制Git文本]
+**Title**
+
+```text
+docs(open-harness-web): 记录Windows开发与Ubuntu原生联调方案
+```
+
+**Description**
+
+```text
+- 明确Windows、WSL2、Ubuntu虚拟机与中央电脑的测试职责，以及R05至R13的Linux和真实Codex验证安排。
+- 记录后台UID管理、App Server生命周期、官方认证、前台对话及双UID双会话隔离的测试步骤和验收边界。
+- 仅追加开发日志与问答；未安装环境、修改产品代码或计划，未执行原生测试，未暂存、提交、推送或操作分支。
+```
+
+[收尾]
+只追加日志与QA。未修改产品代码、核心指引、计划及进度，未运行原生测试，未暂存、提交、推送或操作分支。
+==================== END DOC-20261130-WINDOWS-UBUNTU-TESTING ====================
