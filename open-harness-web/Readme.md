@@ -1,31 +1,34 @@
 # OpenHarnessWeb
 
-> **AI / 开发者必读：在分析项目、修改文件或执行开发任务前，先完整阅读 [AGENTS.md](AGENTS.md)。本 README 不代替其中的约束。**
+OpenHarnessWeb 是 Ltre.tool 中面向家庭 Linux 中央电脑的多用户 AI Harness Web 子项目。家庭成员通过电脑或手机浏览器使用统一工作台，由中央电脑承载 Codex App Server、任务执行、会话数据、文件处理与预览。
 
-当前阶段、轮次和完成度统一查看 [doc/dev-progress/](doc/dev-progress/)。本文件只保留稳定入口，不登记或例行更新开发进度；文档就绪不代表功能或基线已验证。
+## 项目目标
 
-## 从这里开始
+提供接近 Codex 原生交互的浏览器体验，让家庭成员使用各自独立的会话和工作区，并在同一台中央电脑上运行多个任务。模型推理由对应 Codex/ChatGPT 账号提供。
 
-1. 阅读 [AI 协作与开发约定](AGENTS.md)，核对用户本次授权范围及分支。
-2. 查看[开发进度总表](doc/dev-progress/status.md)及[实际验收状态](doc/dev-progress/acceptance.md)，从当前轮次标记和日志续接；进度变化只在该目录中更新。
-3. 对照[50 轮开发总计划](prompt/routemap/OpenHarnessWeb-多轮开发总计划-v1.0.md)、[上篇任务卡](prompt/routemap/OpenHarnessWeb-逐轮任务卡-v1.0.md)、[下篇任务卡](prompt/routemap/OpenHarnessWeb-逐轮任务卡-下篇-v1.0.md)及[验收矩阵](prompt/routemap/OpenHarnessWeb-需求覆盖与验收矩阵-v1.0.md)。
-4. 实现相关能力前阅读[完整需求与技术规范](prompt/idea/master/OpenHarnessWeb-完整需求与技术规范-v1.0.md)与实际 Codex 兼容档案；历史裁决见[聊天溯源](prompt/routemap/OpenHarnessWeb-聊天溯源与引用说明-v1.0.md)。
+## 功能范围
 
-## 固定保存位置
+以下为需求规范确定的建设范围，具体功能以实际实现和验收结果为准。
 
-| 内容 | 项目相对路径 |
+- 会话创建、恢复、搜索、分组、置顶、归档和回收。
+- 聊天、模型与推理强度选择、工具及 Diff 展示、审批和可见任务队列。
+- 原生结构回显与 Markdown 日志回显两个独立视图。
+- 会话工作区网盘、上传下载、消息附件、文件预览及规则/技能管理。
+- 多用户权限、资源配额、管理审计和版本兼容维护。
+
+## 技术方案
+
+| 部分 | 选定方案 |
 | --- | --- |
-| 计划 | `prompt/routemap/` |
-| 进度与验收标记（唯一更新目录） | `doc/dev-progress/status.md`、`acceptance.md`、`Rxx.md` |
-| 详细开发日志 | `doc/dev-log/dev-{YYYYMMDD}.md`，每日单文件追加 |
-| 问答记录 | `prompt/QA-log/QA-{YYYYMMDD}.clog` |
-| 测试脚本/用例/fixtures/配置与独立证据 | `test/`；独立证据可用 `test/evidence/{YYYYMMDD}/Rxx/` |
-| 构建产物 | `dist/` |
+| 前端 | Vue 3、TypeScript、Vite、Pinia、Vue Router |
+| 界面 | PrimeVue、Tailwind CSS、统一 Codex 风格主题 |
+| 后端 | Node.js、TypeScript、Fastify |
+| 数据与实时通信 | SQLite WAL、会话文件存储、WebSocket 与 HTTP 补传 |
+| Codex 集成 | 官方 App Server 本地 stdio 协议 |
+| 部署目标 | Linux、systemd、HTTPS 反向代理 |
 
-日期统一使用 Asia/Singapore（UTC+08:00）。详细记录格式、真实时间来源、可见分析摘要及逐文件 `+新增/-删除` 统计规则均见 AGENTS。测试和构建目录在确有工作时建立，不为文档任务生成空产品产物。
+详细功能边界与架构见[完整需求与技术规范](prompt/idea/master/OpenHarnessWeb-完整需求与技术规范-v1.0.md)。
 
-## Git 约定
+## 开发与协作
 
-使用用户明确指定且已核对的分支；未指定时沿用当前分支。有明确遗漏/错分支证据时先弹出询问，不能擅自操作分支。每轮结束不自动暂存、提交、推送，交付可复制且内容全面的 Git title/description：两者分别使用独立代码块，字段标签放在块外，复制内容只含正文；同步进度、开发日志及问答。
-
-实际验证后的启动、构建和使用方法保存在 `doc/` 的普通文档，由进度或日志引用；不为一般命令或轮次变化例行修改本文件及 AGENTS。确需重大调整时先请用户确认。`prompt/routemap/` 保留计划定义，实际进度和验收结果只在 `doc/dev-progress/` 维护。
+了解项目后，参与开发或维护前请完整阅读 [AGENTS.md](AGENTS.md)。阅读顺序、进度入口、固定保存位置、日志、测试及 Git 约定统一在该文件说明，本 Readme 不重复展开。

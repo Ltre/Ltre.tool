@@ -4,7 +4,7 @@
 
 ## 子项目指引路由
 
-- **`open-harness-web` 是 `Ltre.tool` 下的子项目。用户指定修改、开发、维护、排查或讨论该子项目，或本次改动将进入 `open-harness-web/` 时，必须先完整读取 [open-harness-web/AGENTS.md](open-harness-web/AGENTS.md)，再按其中要求读取进度、计划、需求和兼容资料并执行工作。**
+- **`open-harness-web` 是 `Ltre.tool` 下的子项目。用户指定修改、开发、维护、排查或讨论该子项目，或本次改动将进入 `open-harness-web/` 时，先读 [Readme.md](open-harness-web/Readme.md) 了解项目，再通过其中的小节引导完整读取 [AGENTS.md](open-harness-web/AGENTS.md)，随后按该文件要求读取进度、计划、需求和兼容资料并执行工作。**
 - 即使会话从 `Ltre.tool` 根目录开始，或修改范围同时包含根目录和该子项目，也不能遗漏上述读取。
 - 任务中途转入其他子项目时，继续查找并读取相应目录下适用的 `AGENTS.md`；不把 `open-harness-web` 的专用目录和流程自动套用到其他子项目。
 - 保留已有用户改动，按用户本次授权范围执行；子项目的最新明确要求和适用指引必须一并遵守。

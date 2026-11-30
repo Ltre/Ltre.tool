@@ -483,3 +483,112 @@ docs(open-harness-web): 将进度标记统一到专用目录
 [收尾]
 未启动R01或产品开发；未操作分支、暂存、提交或推送；一次性修正后继续执行核心指引保护规则。
 ==================== END DOC-20261130-05 ====================
+
+
+==================== DOC-20261130-06 ====================
+类型：文档职责与阅读顺序整理；非开发轮次。
+用户原始提问时间未提供；首次记录2026-11-30T18:03:42+08:00；正式回答正文记录时间：2026-11-30T18:09:23+08:00。
+分支dev/2611-s1-Q1；起始HEAD：a23167ff062b32d5e3290bf23fc5ad55b0919813。
+
+[用户问题原文]
+open-harness-web\ 下的 Reame.md和AGENTS.md 存在意思重叠的内容，而且目前看来主次不分
+
+
+
+我告诉你应该怎么看 Readme.md 先行，以文引导查看AGENTS.md（即只需要用一小节内容提示）
+
+
+
+因此要将Readme.md中这些章节都要合并到AGENTS.md中：
+```shell
+当前阶段、轮次和完成度统一查看 XXXXXXXXXXXXXXXXXXXXXXXX
+
+
+## 从这里开始 
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+
+## 固定保存位置
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+## Git 约定
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+```
+
+日后Readme.md的定位是描述该项目的具体信息
+
+[AI思考输出／可见过程说明原文]
+过程说明1（按显示顺序保留，原始发送时间未提供）：
+我会按你这次明确授权整理两份文件：Readme 以项目介绍为主，只保留一小节引导阅读 AGENTS；进度入口、阅读顺序、固定路径和 Git 约定统一放进 AGENTS，并合并重复内容。本次不开始产品开发。
+过程说明2（按显示顺序保留，原始发送时间未提供）：
+两份文档已按职责整理：Readme 介绍项目目标、功能范围和技术方案，只留一小节协作入口；AGENTS 集中维护原有规则，重复内容已归并。根目录指引和进度入口也已同步为“先读 Readme，再读 AGENTS”，现在做最后的链接和一致性检查。
+
+[可公开决策摘要]
+Readme负责项目介绍并以单一小节引导AGENTS；AGENTS集中协作约定，已存在内容合并去重。根目录和进度入口一并纠正阅读顺序，不扩大到产品开发。
+
+[操作与验证]
+- PASS：7份目标文档/记录、41处本地链接和代码围栏检查通过；Readme不再包含原三节协作规则或当前阶段提示。
+- PASS：Readme仅一个开发与协作小节、一个AGENTS链接；项目介绍基于本地主规范，目标功能未伪称已实现。AGENTS完整保留进度、路径、日期、日志/问答、测试/构建、分支及Git限制。
+- PASS：仓库根和进度目录的入口均为先Readme再AGENTS；50轮仍NOT_STARTED/NOT_RUN，42项验收仍NOT_RUN，未改计划定义或需求原文。
+- 只读Git核查：当前分支dev/2611-s1-Q1与HEADa23167ff062b32d5e3290bf23fc5ad55b0919813不变，暂存差异为空；核心文档/进度/开发日志git diff --check退出0。QA内用户代码示例的原始尾随空格按原文保留，不作格式修剪。
+- NOT_RUN：产品测试/构建/部署。本次仅用户授权的文档整理，未开始R01；旧记录原文及本条问题/可见说明/正式回答、自引用增删表均已核对。
+
+[AI正式回答正文]
+已整理为：
+
+- [Readme.md](E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/Readme.md)：介绍项目定位、功能范围和技术方案，只保留一小节引导阅读 AGENTS。
+- [AGENTS.md](E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/AGENTS.md)：集中维护阅读顺序、进度入口、固定路径、日志、测试和 Git 约定，重叠内容已合并去重。
+
+阅读顺序统一为 **Readme → AGENTS → 进度与计划**，根目录指引和进度入口也已同步。本次仅整理文档，未开始开发。
+
+**Title**
+
+```text
+docs(open-harness-web): 明确Readme与AGENTS的职责和阅读顺序
+```
+
+**Description**
+
+```text
+- Readme聚焦项目介绍，仅保留一小节开发协作入口。
+- 将阅读顺序、进度、固定路径和Git约定统一归入AGENTS，去重并同步根指引。
+- 更新文档记录并核查链接；未开始产品开发，未暂存、提交、推送或改分支。
+```
+
+[本次已修改文件与增删行数]
+比较基准：本次请求开始快照，按逻辑文本行归一CRLF/LF，包含记录文件自身。
+| 文件（相对Ltre.tool） | 新增行数 | 删除行数 |
+| --- | ---: | ---: |
+| AGENTS.md | +1 | -1 |
+| open-harness-web/AGENTS.md | +6 | -3 |
+| open-harness-web/Readme.md | +23 | -20 |
+| open-harness-web/doc/dev-progress/status.md | +3 | -3 |
+| open-harness-web/doc/dev-log/dev-20261130.md | +53 | -0 |
+| open-harness-web/prompt/QA-log/QA-20261130.clog | +109 | -0 |
+| open-harness-web/doc/dev-progress/ReadMe.md | +1 | -1 |
+
+[可复制Git文本]
+**Title**
+
+```text
+docs(open-harness-web): 明确Readme与AGENTS的职责和阅读顺序
+```
+
+**Description**
+
+```text
+- Readme聚焦项目介绍，仅保留一小节开发协作入口。
+- 将阅读顺序、进度、固定路径和Git约定统一归入AGENTS，去重并同步根指引。
+- 更新文档记录并核查链接；未开始产品开发，未暂存、提交、推送或改分支。
+```
+
+[收尾]
+未开始产品开发，未操作分支、暂存、提交或推送；历史QA与开发日志正文保留。
+==================== END DOC-20261130-06 ====================
