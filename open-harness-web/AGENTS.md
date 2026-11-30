@@ -1,13 +1,13 @@
 # OpenHarnessWeb AI 协作与开发约定
 
 > 2026-11-30 制定。适用于 `open-harness-web/` 全目录及在此开展工作的 AI。
-> **先读本文件，再改文件。用户当前仅要求建立协作规范，没有要求开始产品开发。**
+> **先读本文件，再改文件。是否开始开发以用户本次明确任务为准；当前阶段和完成度只从 `doc/dev-progress/` 读取，不在本文件固定。**
 > 用户后续明确指令优先于本文较早约定；同时遵守上层仓库仍然适用的要求，不覆盖其他项目的规则或用户已有改动。
 
 ## 1. 开始工作前的必读顺序
 
 1. 本文件；[Readme.md](Readme.md) 只是入口，不能代替阅读本文件。
-2. [进度总表](doc/dev-progress/status.md)、相应轮次的 `doc/dev-progress/Rxx.md`（若已建立）及其日志/证据。
+2. [进度总表](doc/dev-progress/status.md)、[实际验收状态](doc/dev-progress/acceptance.md)、相应轮次的 `doc/dev-progress/Rxx.md`（若已建立）及其日志/证据。
 3. [50 轮总计划](prompt/routemap/OpenHarnessWeb-多轮开发总计划-v1.0.md)、[R01～R30 任务卡](prompt/routemap/OpenHarnessWeb-逐轮任务卡-v1.0.md)、[R31～R50 任务卡](prompt/routemap/OpenHarnessWeb-逐轮任务卡-下篇-v1.0.md) 中本轮部分及[需求验收矩阵](prompt/routemap/OpenHarnessWeb-需求覆盖与验收矩阵-v1.0.md)。
 4. [完整需求与技术规范](prompt/idea/master/OpenHarnessWeb-完整需求与技术规范-v1.0.md) 的相关条款；有需求争议时查 `prompt/idea/master/source/` 的最新有效用户决定。网页来源及精确引用见[溯源说明](prompt/routemap/OpenHarnessWeb-聊天溯源与引用说明-v1.0.md)。
 5. 涉及 CodexAdapter、协议、认证、权限、上传、审批或技能时，继续读 `docs/compat/codex/README.md` → `baseline.json` → `security-invariants.md` / `rpc-allowlist.md` → 对应版本 Schema、Fixtures 和 Diff。此兼容档案沿用主规范的专用路径；未建立或尚未实测必须如实记录，不能编造基线。
@@ -28,7 +28,7 @@
 | 内容 | 唯一保存位置 | 约定 |
 | --- | --- | --- |
 | 开发计划与任务卡 | `prompt/routemap/` | 每项进度必须能反查计划轮次与验收 ID |
-| 进度标记 | `doc/dev-progress/` | 总表 `status.md`，已开始轮次用 `R01.md`～`R50.md`；不以详细流水日志代替进度 |
+| 进度标记 | `doc/dev-progress/` | 唯一更新位置：总表 `status.md`、实际验收 `acceptance.md`、已开始轮次 `R01.md`～`R50.md`；不在 AGENTS、Readme 或计划源文件中维护当前完成状态 |
 | 详细开发日志 | `doc/dev-log/dev-{YYYYMMDD}.md` | 每日一个 Markdown 文件，按事件追加；不建立 `dev-{YYYYMMDD}/dev-log.md` 的嵌套日志结构，专题开发/测试报告按条目写入该文件 |
 | 日常 AI 问答 | `prompt/QA-log/QA-{YYYYMMDD}.clog` | UTF-8 可读文本，按发生顺序追加；不是产品聊天数据库 |
 | 测试脚本及配套源文件 | `test/` | 测试用例、运行脚本、helpers、fixtures、测试配置、基准源数据统一放这里；需要独立保存的脱敏证据可放 `test/evidence/{YYYYMMDD}/Rxx/`，详细解释和结论仍写每日日志 |
@@ -68,9 +68,13 @@ git diff --cached --name-status
 
 ## 5. 进度标记：核对 50 轮计划完成度
 
+**开发轮次及验收完成度的当前标记只在 `open-harness-web/doc/dev-progress/` 内更新。** `prompt/routemap/` 是计划和验收定义来源，不作为运行中的进度台账；不因完成一轮而修改其中的状态、勾选或百分比。较早任务卡要求“更新计划矩阵/关联验收项”时，应在本目录的 `acceptance.md` 中按原验收 ID 更新实际结果及证据映射，不回写计划定义。
+
+AGENTS 和 Readme 只保存稳定规则及入口，不填写当前轮次、完成百分比或本轮流水记录；不在常规收尾时修改它们。确有重大变化先说明拟改内容并取得用户确认；用户明确点名授权的具体修改按该次授权执行。日志和 QA 可保留当时进度快照及证据，但不能替代本目录的权威当前状态。Codex 兼容基线等专用元数据仍按原规范维护。
+
 ### 5.1 `doc/dev-progress/status.md`
 
-这是进度索引，至少包含：计划版本/路径、当前轮次和实际分支、已完成轮数/50、各状态计数、验收 PASS/42 与其余状态、当前阻塞、最近日志/问答、下一步。轮次表至少列：轮号、主要目标、实现状态、验收状态、轮次标记/证据入口、最后更新时间。
+这是进度索引，至少包含：计划版本/路径、当前轮次和实际分支、已完成轮数/50、各状态计数、来自 `acceptance.md` 的验收 PASS/42 与其余状态、当前阻塞、最近日志/问答、下一步。轮次表至少列：轮号、主要目标、实现状态、验收状态、轮次标记/证据入口、最后更新时间。`acceptance.md` 按计划中的验收 ID 记录实际状态、轮次、证据和复验信息，不另行改变验收定义。
 
 - 实现状态：`NOT_STARTED`、`IN_PROGRESS`、`DONE`、`PARTIAL`、`BLOCKED_ENV`、`BLOCKED_TECH`。
 - 验收状态：`NOT_RUN`、`PASS`、`FAIL`、`BLOCKED`；仅真正的条件功能可在有证据时记 `N/A`，不能豁免首版硬要求。
@@ -166,7 +170,7 @@ git diff --cached --name-status
 ## 9. 每轮收尾与 Git 交付
 
 1. 完成必要验证，记录 PASS/FAIL/NOT_RUN 与证据；未完成如实保留。
-2. 更新当轮进度、总表、对应计划矩阵、每日开发日志、当日 QA `.clog`，核对逐文件增删与正文一致。
+2. 在 `doc/dev-progress/` 内更新当轮 `Rxx.md`、`status.md`、`acceptance.md`；追加每日开发日志和当日 QA `.clog`，核对逐文件增删与正文一致。常规收尾不改 AGENTS、Readme 或 `prompt/routemap/` 的计划源文件。
 3. 只读检查当前分支、HEAD、工作区及原有暂存内容。**不得自动暂存、提交、推送代码，文档/日志也不例外。** 不替用户处理其他未提交内容。
 4. 在最终回答及记录中给出可直接复制的 Git **title** 与 **description**，**分别显示在两个独立代码块中**，字段标签 Title / Description 放在各自代码块外。标题块只包含标题正文，说明块只包含说明正文，不把两个字段合并，不将标签混入可复制内容。它们只是文本，不执行 Git 写入。描述本次实际变化、原因、关键文件/范围、验证、未完成/限制和兼容影响；无关或未运行事项不可写成完成。
 
