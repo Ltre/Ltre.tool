@@ -1,0 +1,285 @@
+OpenHarnessWeb QA 日志｜2026-11-30
+格式：UTF-8 纯文本，按条目追加；时区 Asia/Singapore（UTC+08:00）。
+
+==================== DOC-20261130-01 ====================
+类型：文档维护；轮次：非开发轮次；产品开发未开始。
+用户提问时间：未提供（当前上下文没有发送时间戳，不补造）。
+首次记录时间：2026-11-30T06:56:31+08:00（工具时钟的UTC时间转换）。
+AI正式回答记录时间：2026-11-30T07:08:45+08:00
+项目：open-harness-web
+实际分支：dev/2611-s1-Q1
+用户指定分支：本次未指定；未发现具体错分支证据，沿用当前分支。
+起始HEAD：7b912a379ac922d3c6b36817d21f17e4946990cf（已有提交）
+进度：open-harness-web/doc/dev-progress/status.md；0/50，验收0/42。
+开发日志：open-harness-web/doc/dev-log/dev-20261130/dev-log.md
+
+[用户问题原文]
+开发过程中，要保存开发进度标记到 open-harness-web\doc\dev-progress 目录，以便核对 `open-harness-web\prompt\routemap` 目录中的开发计划的完成度，
+具体的开发日志则要包含平时开发的推理记录和详细开发、测试细节，开发日志保存到  open-harness-web\doc\dev-log\dev-{YYYYMMDD}
+测试相关的脚本等文件保存到 open-harness-web\test 中
+构建的产物保存到open-harness-web\dist
+平时我跟AI问答记录（我的问题标注时间 + AI的思考输出内容+正式回答内容+已修改文件路径搭配加减行数的列表）保存到 open-harness-web\prompt\QA-log\QA-{YYYYMMDD}.clog 中
+
+完成当轮开发后，不要暂存、提交、推送代码，要生成要点全面的git log title/description可供复制
+
+不要擅自操作分支
+
+一般由我指定开发分支，如果没有指定分支，那就使用当前所处分支，但也要识别出我到底有没有忘记指定分支或判断我有没有指定错分支，如果有，就要弹出询问让我确认或纠正
+
+
+
+要将以上的要求详细总结并保存到 open-harness-web\AGENTS.md，还要在 `open-harness-web\Readme.md` 指引模型要读  open-harness-web\AGENTS.md
+
+(现在还没有要求开发)
+
+[AI思考输出／可见过程说明原文]
+说明：下列内容是本次实际对用户可见的过程说明，不是隐藏内部思维链；平台未提供其他可见思考原文，不补造。
+过程说明 1（原发送时间未提供，按显示顺序保留）：
+我会将这些约定写入 `open-harness-web/AGENTS.md`，在 `Readme.md` 加入必读指引，并同步修正计划中的进度、日志、测试和构建路径。本次只更新文档，不开始开发，也不操作分支或暂存、提交、推送代码。
+
+过程说明 2（原发送时间未提供，按显示顺序保留）：
+已核对当前分支为 `dev/2611-s1-Q1`。本次没有指定其他分支，也没有发现错分支的具体证据，因此沿用当前分支。
+
+规范中会区分“进度标记”“详细开发日志”“问答记录”。分析部分保存可公开、可见的分析与决策摘要；未提供的内部思考或原始提问时间会明确标注，不补造。
+
+过程说明 3（原发送时间未提供，按显示顺序保留）：
+`AGENTS.md`、`Readme.md` 和初始进度索引已写好，计划中的记录路径也已同步。当前仍是 **0/50 轮开发、0/42 项验收通过**；本次工作不计入开发轮次。
+
+接下来核对问答记录、文件增删行数，以及分支和暂存区是否保持原状。
+
+[可公开决策摘要]
+将详细规则写入AGENTS并从Readme引导；按固定目录分离进度/开发日志/问答/测试/构建，修正既有计划路径但保留50轮与42项验收。
+dev-YYYYMMDD作为每日目录，dev-log.md为主日志；问答追加.clog。没有原始提问时间时明确未知并附真实首次记录时间。
+按本次开始快照统计文件增删，排除用户此前改动；当前分支无异常，不机械询问也不擅自切换。
+
+[操作与测试记录]
+- 文档核查方式：工具内联 Node，只读读取目标文档；解析 Markdown 本地链接并按文件所在目录解析；检查 UTF-8 替换字符、尾随空白、代码围栏。未创建/运行产品测试脚本。
+- 初次核查：10 个目标文档链接/格式、50 张任务卡、42 项 NOT_RUN、50 项 NOT_STARTED 均符合预期；原先8个保护文件中，prompt/prompt-261120.md哈希变化被检出，因此首次整体保护检查未通过。
+- 变化处理：只读复核该文件最后写入为2026-11-29T22:58:19Z（本地06:58:19），包含此前聊天和本次问题的补录。本任务从未写入该文件，不据此恢复/覆盖或将并发变化计入本次清单；记录原始前后哈希，保留实际状态。
+  变化前 SHA-256：cf3fd6d45cb102a7a42c23ab8ad9570075b72f15a67cf1f64064688c424275a3
+  变化后 SHA-256：6f68441bfb20713a2293217e27edd749aa006ddbc390f609dcf3b784877bd498
+- 其余7个保护文件（主规范、5份来源、历史溯源文档）哈希保持原状；后续复核不把上述外部变化当成本次编辑。
+- 计划核对：R01～R50连续唯一；AC-17.1～17.6共42项全部NOT_RUN；初始进度50行均NOT_STARTED/NOT_RUN；未新建Rxx开发标记。
+- 路径核对：4份活动计划不再使用旧开发进度/报告/证据/测试根目录，用户指定根路径已同步；Codex专用docs/compat保持原要求。
+- 只读Git核查：git branch --show-current、git rev-parse HEAD、git diff --cached --raw；分支dev/2611-s1-Q1与起始HEAD一致，暂存差异仍为空。
+- 格式命令：git diff --check -- open-harness-web/AGENTS.md open-harness-web/Readme.md open-harness-web/doc open-harness-web/prompt/routemap open-harness-web/prompt/QA-log；退出0、无输出。未跟踪文件的格式另外由内联读取检查覆盖。
+- 产品测试/构建/安装/部署：NOT_RUN，原因：本次用户仅授权文档与约定；test与dist没有人为制造空产物。
+- 收尾工具记录：首次收尾内联代码因括号语法返回 Expected 右括号，解析失败未执行写入；改用分步局部变量后重新生成统计与复核，保留此失败记录。
+- 最终文档/链接/逐文件统计复核结果：PASS：10个目标文档、59处本地链接；50张任务卡、42项NOT_RUN及50项NOT_STARTED完整；问答原文/3条可见过程/正式回答一致；10文件行数表一致。7个来源/溯源文件未变，原prompt并发变化已保留排除；当前分支、HEAD、暂存区不变，文档格式核查通过。
+
+[AI正式回答原文]
+已写入 [AGENTS.md](E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/AGENTS.md)，并在 [Readme.md](E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/Readme.md) 加入必读指引。
+
+已同步计划路径，建立[进度总表](E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/doc/dev-progress/status.md)及本次日志、QA 记录；进度仍为 **0/50**，验收 **0/42**。
+
+本次仅文档维护，沿用 `dev/2611-s1-Q1`；未操作分支，未暂存、提交或推送。
+
+可复制的 Git title/description：
+
+```text
+title:
+docs(open-harness-web): 固定AI协作、开发记录与Git操作约定
+
+description:
+- 新增AGENTS和Readme必读入口，明确文档维护不启动产品开发。
+- 固定进度、每日日志、QA问答、test测试文件及dist构建产物目录。
+- 规定可见分析摘要、真实时间来源、逐文件增删与每轮交接格式。
+- 明确分支默认/冲突询问及禁止自动暂存、提交、推送或操作分支。
+- 同步50轮计划与42项验收的记录路径，初始化0/50、0/42进度。
+- 核查文档链接、轮次/验收完整性、文件统计及分支/原暂存状态；未运行产品测试或构建。
+```
+
+[本次已修改文件与增删行数]
+比较基准：本次请求开始时内存文件快照，包含此前未跟踪但已存在的文件；并非只按HEAD或将所有未跟踪文件当作新建。按逻辑文本行比较并归一CRLF/LF。
+| 动作 | 文件路径 | 新增行数 | 删除行数 | 比较基准 |
+| --- | --- | ---: | ---: | --- |
+| 新增 | open-harness-web/AGENTS.md | +193 | -0 | 本轮起始快照 |
+| 新增 | open-harness-web/Readme.md | +31 | -0 | 本轮起始快照 |
+| 修改 | open-harness-web/doc/dev-progress/ReadMe.md | +8 | -0 | 本轮起始快照 |
+| 新增 | open-harness-web/doc/dev-progress/status.md | +85 | -0 | 本轮起始快照 |
+| 新增 | open-harness-web/doc/dev-log/dev-20261130/dev-log.md | +87 | -0 | 本轮起始快照 |
+| 新增 | open-harness-web/prompt/QA-log/QA-20261130.clog | +122 | -0 | 本轮起始快照 |
+| 修改 | open-harness-web/prompt/routemap/OpenHarnessWeb-多轮开发总计划-v1.0.md | +21 | -9 | 本轮起始快照 |
+| 修改 | open-harness-web/prompt/routemap/OpenHarnessWeb-逐轮任务卡-v1.0.md | +6 | -6 | 本轮起始快照 |
+| 修改 | open-harness-web/prompt/routemap/OpenHarnessWeb-逐轮任务卡-下篇-v1.0.md | +22 | -22 | 本轮起始快照 |
+| 修改 | open-harness-web/prompt/routemap/OpenHarnessWeb-需求覆盖与验收矩阵-v1.0.md | +3 | -3 | 本轮起始快照 |
+
+[Git title / description]
+title:
+docs(open-harness-web): 固定AI协作、开发记录与Git操作约定
+
+description:
+- 新增AGENTS和Readme必读入口，明确文档维护不启动产品开发。
+- 固定进度、每日日志、QA问答、test测试文件及dist构建产物目录。
+- 规定可见分析摘要、真实时间来源、逐文件增删与每轮交接格式。
+- 明确分支默认/冲突询问及禁止自动暂存、提交、推送或操作分支。
+- 同步50轮计划与42项验收的记录路径，初始化0/50、0/42进度。
+- 核查文档链接、轮次/验收完整性、文件统计及分支/原暂存状态；未运行产品测试或构建。
+
+[收尾状态]
+未暂存；未提交；未推送；未操作分支；未修改产品代码；未开始任何开发轮次。
+当前条目仅记录这一次请求，不补造先前问答和时间。
+==================== END DOC-20261130-01 ====================
+
+
+==================== DOC-20261130-02 ====================
+类型：文档纠正；非开发轮次。
+用户提问时间：未提供；不以工具读取时间冒充。
+首次记录时间：2026-11-30T07:24:37+08:00；正式回答记录时间：2026-11-30T07:31:09+08:00。
+实际分支：dev/2611-s1-Q1；起始HEAD：7b912a379ac922d3c6b36817d21f17e4946990cf。
+开发日志：open-harness-web/doc/dev-log/dev-20261130.md。
+进度：open-harness-web/doc/dev-progress/status.md，仍0/50、0/42。
+
+[用户问题原文]
+纠正：
+开发日志不要保存到类似这种 open-harness-web\doc\dev-log\dev-20261130\dev-log.md
+而是要类似这种路径  open-harness-web\doc\dev-log\dev-20261130.clog
+即 `open-harness-web\doc\dev-log\dev-{YYYYMMDD}.md`
+
+
+
+此纠正你也要更新到open-harness-web\AGENTS.md&#x20;
+
+
+open-harness-web 是 Ltre.tool 文件夹下的一个子项目，当指定要改open-harness-web这个子项目时，就要读取 open-harness-web\AGENTS.md （这条保存到Ltre.tool目录下的AGENTS.md）
+
+[AI思考输出／可见过程说明原文]
+以下为本次实际可见过程说明，按显示顺序保留；没有平台原始发送时间或其他可见思考原文，不补造隐藏内部思维链。
+过程说明1：
+我会按你最后明确的模板，将开发日志改为 `open-harness-web/doc/dev-log/dev-{YYYYMMDD}.md` 单文件，迁移现有日志并同步相关指引。同时在 `Ltre.tool/AGENTS.md` 加入：任务涉及 `open-harness-web` 时，必须先读取该子项目的 `AGENTS.md`。本次仍只改文档。
+过程说明2：
+现有日志已迁移到 `doc/dev-log/dev-20261130.md`，旧的空日期目录已移除。根目录已加入子项目必读规则，相关计划和进度链接也已改为新路径；旧问答记录会保留原文，只追加本次纠正说明。
+
+[可公开决策摘要]
+采用最后明确的.md模板作为开发日志扩展名；保持QA的.clog；迁移原文件、修复相对链接，历史问答原文不改写。
+在仓库根记录子项目必读路由，避免从Ltre.tool根进入任务时遗漏open-harness-web/AGENTS.md；本次只纠正文档。
+
+[操作与验证]
+- PASS：11个现行文档/日志与63处本地链接核查通过；编码、尾随空白、代码围栏无异常。通过内联只读Node检查，不生成产品测试脚本。
+- PASS：根AGENTS正确路由到子项目AGENTS；现行指引、计划和进度均采用dev-{YYYYMMDD}.md单文件；日志根下没有旧日期目录或.clog开发日志。
+- PASS：迁移后的历史日志与原文一致，仅修复移动带来的相对链接；此前QA完整前缀逐字不变，只追加DOC-20261130-02。本条问题、可见过程与正式回答按实际内容记录。
+- PASS：任务卡R01～R50连续唯一；42项验收仍NOT_RUN，50项轮次仍NOT_STARTED，没有开始产品开发。
+- PASS：源需求、历史溯源及原prompt共8个保护文件与本次起始哈希一致；未回退或计入用户原有改动。
+- PASS：git branch --show-current、git rev-parse HEAD、git diff --cached --raw确认分支、HEAD和暂存内容与起始一致；git diff --check对本次路径退出0且无输出。
+- 已保留恢复细节：内存工具闲置重置后初始化成功；移动成功后空目录清理的Split-Path参数错误已用固定完整路径和空目录检查修复，无递归删除。
+- 产品测试/构建/部署：NOT_RUN，本次仅文档；逐文件统计按本次快照核对并含迁移、本条日志与QA的自引用行数。
+
+[AI正式回答原文]
+已纠正，按你最后的模板使用 **`dev-{YYYYMMDD}.md`**。
+
+- 已更新 [子项目 AGENTS.md](E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/AGENTS.md)。
+- 已在 [Ltre.tool/AGENTS.md](E:/Workspaces/github/Ltre/Ltre.tool/AGENTS.md) 加入子项目必读规则。
+- 现有日志迁移到 [dev-20261130.md](E:/Workspaces/github/Ltre/Ltre.tool/open-harness-web/doc/dev-log/dev-20261130.md)，并同步 Readme、计划和进度引用。
+
+本次仅改文档，未开始开发；未操作分支或暂存、提交、推送。
+
+```text
+title:
+docs(open-harness-web): 纠正日志单文件路径并补充子项目指引
+
+description:
+- 开发日志改为doc/dev-log/dev-{YYYYMMDD}.md，保留历史并同步有效引用。
+- 根AGENTS要求涉及open-harness-web时先读取子项目AGENTS。
+- 追加本次问答及变更统计，核对链接、50轮/42项状态；未运行产品测试或构建。
+```
+
+[本次已修改文件与增删行数]
+比较基准：本次请求开始快照；根AGENTS原不存在由初次只读检查确认。迁移单列旧路径→新路径，增删为实际内容变化；按逻辑行归一CRLF/LF。
+| 动作 | 文件路径（相对Ltre.tool） | 新增行数 | 删除行数 | 比较基准 |
+| --- | --- | ---: | ---: | --- |
+| 新增 | AGENTS.md | +10 | -0 | 本次起始快照 |
+| 修改 | open-harness-web/AGENTS.md | +8 | -6 | 本次起始快照 |
+| 修改 | open-harness-web/Readme.md | +2 | -2 | 本次起始快照 |
+| 修改 | open-harness-web/doc/dev-progress/ReadMe.md | +1 | -1 | 本次起始快照 |
+| 修改 | open-harness-web/doc/dev-progress/status.md | +2 | -2 | 本次起始快照 |
+| 修改 | open-harness-web/prompt/routemap/OpenHarnessWeb-多轮开发总计划-v1.0.md | +4 | -6 | 本次起始快照 |
+| 修改 | open-harness-web/prompt/routemap/OpenHarnessWeb-逐轮任务卡-v1.0.md | +1 | -1 | 本次起始快照 |
+| 修改 | open-harness-web/prompt/routemap/OpenHarnessWeb-逐轮任务卡-下篇-v1.0.md | +15 | -15 | 本次起始快照 |
+| 修改 | open-harness-web/prompt/routemap/OpenHarnessWeb-需求覆盖与验收矩阵-v1.0.md | +1 | -1 | 本次起始快照 |
+| 修改 | open-harness-web/prompt/QA-log/QA-20261130.clog | +92 | -0 | 本次起始快照 |
+| 迁移并追加 | open-harness-web/doc/dev-log/dev-20261130/dev-log.md → open-harness-web/doc/dev-log/dev-20261130.md | +68 | -1 | 本次起始快照 |
+
+[可复制Git title / description]
+title:
+docs(open-harness-web): 纠正日志单文件路径并补充子项目指引
+
+description:
+- 开发日志改为doc/dev-log/dev-{YYYYMMDD}.md，保留历史并同步有效引用。
+- 根AGENTS要求涉及open-harness-web时先读取子项目AGENTS。
+- 追加本次问答及变更统计，核对链接、50轮/42项状态；未运行产品测试或构建。
+
+[收尾]
+未暂存；未提交；未推送；未操作分支；没有启动产品开发。
+前一个QA条目逐字保留；旧路径仅为历史，现行路径以本次及AGENTS为准。
+==================== END DOC-20261130-02 ====================
+
+
+==================== DOC-20261130-03 ====================
+类型：文档格式纠正；非开发轮次。
+用户提问时间：未提供；首次记录时间2026-11-30T09:32:34+08:00；正式回答记录时间：2026-11-30T09:36:20+08:00。
+分支：dev/2611-s1-Q1；起始HEAD：7b912a379ac922d3c6b36817d21f17e4946990cf；未指定其他分支，无具体冲突。
+开发日志：open-harness-web/doc/dev-log/dev-20261130.md。
+
+[用户问题原文]
+纠正：git log的title和description要分开显示，这样才方便复制
+
+[AI思考输出／可见过程说明原文]
+我会把根目录和子项目的协作约定改为：Git title、description 分别放在两个独立代码块中，并记录本次纠正。
+仅保存本次实际可见内容；未提供其他可见思考或原始发送时间，不补造。
+
+[可公开决策摘要]
+Git标题和说明各放一个独立代码块，标签置于块外，便于分别复制；同步指引和模板，保留历史记录。
+
+[操作与验证]
+- 格式要求：title与description分别独立代码块，Title/Description标签位于块外；每块只含对应正文。
+- 验证：根/子项目AGENTS与Readme已同步，子项目示例是两个独立text代码块；旧日志/QA前缀完整保留，新条目采用纠正后的展示格式。
+- 验证：本次只修改6份文档/记录；进度50轮均NOT_STARTED/NOT_RUN；没有产品开发、测试、构建或Git写入。
+- 工具恢复记录：首次收尾内联代码因正则转义导致 Unterminated regular expression，解析失败未执行写入；改用函数源码传递后复核通过。
+- 收尾复核：PASS：6份文档/记录、34处本地链接；示例和本次交付为两个独立代码块，块内无字段标签；50轮仍未开始。只读Git检查确认分支/HEAD/原暂存状态不变，git diff --check无错误；未运行产品测试或构建。
+
+[AI正式回答原文]
+已写入协作规范，今后分别显示。
+
+**Title**
+
+```text
+docs(open-harness-web): 分开显示Git标题与说明
+```
+
+**Description**
+
+```text
+- 明确title、description各用独立代码块，标签放在块外。
+- 同步Readme、进度和本次开发/问答记录，保留历史原文。
+- 文档格式核查通过；未开始开发，未操作分支、暂存、提交或推送。
+```
+
+[本次已修改文件与增删行数]
+相对本次请求开始时快照，逻辑行归一CRLF/LF；含开发日志及QA文件，不计此前未提交改动。
+| 文件（相对Ltre.tool） | 新增行数 | 删除行数 |
+| --- | ---: | ---: |
+| AGENTS.md | +4 | -0 |
+| open-harness-web/AGENTS.md | +14 | -6 |
+| open-harness-web/Readme.md | +1 | -1 |
+| open-harness-web/doc/dev-progress/status.md | +1 | -1 |
+| open-harness-web/doc/dev-log/dev-20261130.md | +46 | -0 |
+| open-harness-web/prompt/QA-log/QA-20261130.clog | +71 | -0 |
+
+[可复制Git文本]
+**Title**
+
+```text
+docs(open-harness-web): 分开显示Git标题与说明
+```
+
+**Description**
+
+```text
+- 明确title、description各用独立代码块，标签放在块外。
+- 同步Readme、进度和本次开发/问答记录，保留历史原文。
+- 文档格式核查通过；未开始开发，未操作分支、暂存、提交或推送。
+```
+
+[收尾]
+仅文档；未开始产品开发，未操作分支、暂存、提交或推送。
+==================== END DOC-20261130-03 ====================
