@@ -8,10 +8,10 @@
 
 **文档分工：** [Readme.md](Readme.md) 描述项目定位、功能范围和技术方案，只用一个小节引导阅读本文件。本文件集中维护阅读顺序、进度入口、固定保存位置、日志/问答、测试/构建及 Git 等协作约定；不在 Readme 重复维护同一套规则。
 
-1. 先读 [Readme.md](Readme.md) 了解项目，再完整阅读本文件；已经读过的内容无需往返重复阅读。
-2. [进度总表](doc/dev-progress/status.md)、[实际验收状态](doc/dev-progress/acceptance.md)、相应轮次的 `doc/dev-progress/Rxx.md`（若已建立）及其日志/证据。
-3. [50 轮总计划](prompt/routemap/OpenHarnessWeb-多轮开发总计划-v1.0.md)、[R01～R30 任务卡](prompt/routemap/OpenHarnessWeb-逐轮任务卡-v1.0.md)、[R31～R50 任务卡](prompt/routemap/OpenHarnessWeb-逐轮任务卡-下篇-v1.0.md) 中本轮部分及[需求验收矩阵](prompt/routemap/OpenHarnessWeb-需求覆盖与验收矩阵-v1.0.md)。
-4. [完整需求与技术规范](prompt/idea/master/OpenHarnessWeb-完整需求与技术规范-v1.0.md) 的相关条款；有需求争议时查 `prompt/idea/master/source/` 的最新有效用户决定。网页来源及精确引用见[溯源说明](prompt/routemap/OpenHarnessWeb-聊天溯源与引用说明-v1.0.md)。
+1. 先读 [Readme.md](Readme.md) 了解项目，再完整阅读本文件，**核对用户本次授权范围及开发分支**（具体见第 2、4 节）；已经读过的内容无需往返重复阅读。
+2. 查看[进度总表](doc/dev-progress/status.md)、[实际验收状态](doc/dev-progress/acceptance.md)、相应轮次的 `doc/dev-progress/Rxx.md`（若已建立），**从当前轮次标记和日志续接；进度变化只在 `doc/dev-progress/` 中更新**。
+3. 对照[50 轮总计划](prompt/routemap/OpenHarnessWeb-多轮开发总计划-v1.0.md)、[R01～R30 任务卡](prompt/routemap/OpenHarnessWeb-逐轮任务卡-v1.0.md)、[R31～R50 任务卡](prompt/routemap/OpenHarnessWeb-逐轮任务卡-下篇-v1.0.md) 中本轮部分及[需求验收矩阵](prompt/routemap/OpenHarnessWeb-需求覆盖与验收矩阵-v1.0.md)。
+4. **实现相关能力前**阅读[完整需求与技术规范](prompt/idea/master/OpenHarnessWeb-完整需求与技术规范-v1.0.md) 的相关条款及实际 Codex 兼容档案；有需求争议时查 `prompt/idea/master/source/` 的最新有效用户决定，历史裁决与精确引用见[聊天溯源](prompt/routemap/OpenHarnessWeb-聊天溯源与引用说明-v1.0.md)。
 5. 涉及 CodexAdapter、协议、认证、权限、上传、审批或技能时，继续读 `docs/compat/codex/README.md` → `baseline.json` → `security-invariants.md` / `rpc-allowlist.md` → 对应版本 Schema、Fixtures 和 Diff。此兼容档案沿用主规范的专用路径；未建立或尚未实测必须如实记录，不能编造基线。
 
 先检查已有实现和进度，续接当前工作；不因换 AI/聊天而从头重建。50 轮、每轮 90 分钟是计划预算。R01 就应有能运行的主体，R02～R04 接通主要操作，R06 在前置检查通过的隔离测试环境接通真实 Codex；后续完善同一系统。不能把主体框架延后到二三十轮。
@@ -24,14 +24,14 @@
 - 当前轮未完成、环境不足、上游能力不支持时保留实际状态、原因、已完成部分和下一步。在剩余预算内重排，不删硬需求或假称通过。
 - 实际验证后的启动、构建和使用方法保存在 `doc/` 的普通文档，由进度或日志引用；不为一般命令或轮次变化例行修改 Readme 或本文件，重大调整先按用户约定确认。
 
-## 3. 固定目录与文件职责
+## 3. 固定保存位置与文件职责
 
 以下路径均相对于 `open-harness-web/`；这是开发资料约定，不是部署后的成员会话目录。
 
-| 内容 | 唯一保存位置 | 约定 |
+| 内容 | 项目相对路径（唯一保存位置） | 约定 |
 | --- | --- | --- |
 | 开发计划与任务卡 | `prompt/routemap/` | 每项进度必须能反查计划轮次与验收 ID |
-| 进度标记 | `doc/dev-progress/` | 唯一更新位置：总表 `status.md`、实际验收 `acceptance.md`、已开始轮次 `R01.md`～`R50.md`；不在 AGENTS、Readme 或计划源文件中维护当前完成状态 |
+| 进度与验收标记 | `doc/dev-progress/status.md`、`doc/dev-progress/acceptance.md`、`doc/dev-progress/Rxx.md` | `doc/dev-progress/` 是唯一进度更新目录；轮次文件在实际开始后建立，不在 AGENTS、Readme 或计划源文件中维护当前完成状态 |
 | 详细开发日志 | `doc/dev-log/dev-{YYYYMMDD}.md` | 每日一个 Markdown 文件，按事件追加；不建立 `dev-{YYYYMMDD}/dev-log.md` 的嵌套日志结构，专题开发/测试报告按条目写入该文件 |
 | 日常 AI 问答 | `prompt/QA-log/QA-{YYYYMMDD}.clog` | UTF-8 可读文本，按发生顺序追加；不是产品聊天数据库 |
 | 测试脚本及配套源文件 | `test/` | 测试用例、运行脚本、helpers、fixtures、测试配置、基准源数据统一放这里；需要独立保存的脱敏证据可放 `test/evidence/{YYYYMMDD}/Rxx/`，详细解释和结论仍写每日日志 |
@@ -44,6 +44,8 @@
 
 日期与时间统一采用 **Asia/Singapore（UTC+08:00）**：文件名中的日期用 `YYYYMMDD`，事件时间用含时区的 ISO 8601 或 `YYYY-MM-DD HH:mm:ss +08:00`。跨日工作按实际事件日期分别追加、互相链接，不把新一天的记录继续伪记为前一天。没有运行测试/构建时不生成假结果或空产物。
 
+详细记录格式、真实时间来源、可见分析摘要及逐文件 **`+新增/-删除`** 统计按本文件第 6、7 节执行。**测试和构建目录只在确有工作时建立，不为文档任务生成空目录或空产品产物。**
+
 ## 4. 分支选择与询问规则
 
 每次开始会修改文件的工作前，只读核对仓库根、当前分支、工作区和暂存区，例如：
@@ -55,7 +57,7 @@ git status --short
 git diff --cached --name-status
 ```
 
-记录当前分支、用户本次或仍然有效的目标分支指令和核对结论。**本文件不固定某个开发分支名**，不能把上次日志中的分支当成永久目标。
+使用用户明确指定且已核对的分支；未指定时沿用当前分支。有明确遗漏或错分支证据时先弹出询问，不能擅自操作分支。记录当前分支、用户本次或仍然有效的目标分支指令和核对结论。**本文件不固定某个开发分支名**，不能把上次日志中的分支当成永久目标。
 
 | 情形 | 必须采取的动作 |
 | --- | --- |
@@ -170,7 +172,7 @@ AGENTS 保存稳定协作规则，Readme 描述项目具体信息并以一个小
 - 配置构建工具实际输出到 `dist/`，包括未来前端静态文件、后端编译代码、包和清单；不要在源码、根目录或官方 Codex 安装处散落产物。依赖缓存不是正式构建产物，不能因此搬动系统 Node/npm 或官方安装。
 - 本轮没有授权产品开发/构建就不执行产品构建；只有文档改动做必要的链接/目录/状态一致性与格式核查，不为了留测试成绩额外运行无关产品套件。
 
-## 9. 每轮收尾与 Git 交付
+## 9. Git 约定与每轮收尾
 
 1. 完成必要验证，记录 PASS/FAIL/NOT_RUN 与证据；未完成如实保留。
 2. 在 `doc/dev-progress/` 内更新当轮 `Rxx.md`、`status.md`、`acceptance.md`；追加每日开发日志和当日 QA `.clog`，核对逐文件增删与正文一致。常规收尾不改 AGENTS、Readme 或 `prompt/routemap/` 的计划源文件。
